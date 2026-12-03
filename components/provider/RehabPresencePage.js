@@ -112,11 +112,9 @@ function RehabAreaDirectory({ locale, areas, expanded = false }) {
 }
 
 function officialWebsite(profile) {
-  // Only render the verified official Rehab origin from the public profile.
-  try {
-    const url = new URL(profile.website_url);
-    return url.protocol === 'https:' && url.hostname === 'alrehabhomeclean.ae' && !url.port && !url.username && !url.password ? url.origin + '/' : null;
-  } catch { return null; }
+  // Accept only the verified official Rehab origin from the public profile.
+  const value = typeof profile.website_url === 'string' ? profile.website_url.trim() : '';
+  return /^https:\/\/alrehabhomeclean\.ae\/?$/i.test(value) ? 'https://alrehabhomeclean.ae/' : null;
 }
 
 function BusinessInformation({ data, locale }) {

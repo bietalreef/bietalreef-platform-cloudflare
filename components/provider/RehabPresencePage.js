@@ -6,7 +6,7 @@ import CleaningServiceDetails from './CleaningServiceDetails';
 import DiscoveryEntityCard from '../cards/DiscoveryEntityCard';
 import { cleaningContent, cleaningRequestMessage } from '../../lib/cleaningLandingContent';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, BriefcaseBusiness, Building2, CalendarDays, ChevronLeft, ChevronRight, Clock3, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BriefcaseBusiness, Building2, CalendarDays, ChevronLeft, ChevronRight, Clock3, Globe, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Sparkles } from 'lucide-react';
 import { presencePath, REHAB_MAP_URL, REHAB_ORIGIN } from '../../lib/rehabPresence';
 import { AREAS as AL_AIN_AREAS } from '../../data/localServices';
 import { ABU_DHABI_AREAS } from '../../data/directoryDiscovery';
@@ -111,16 +111,26 @@ function RehabAreaDirectory({ locale, areas, expanded = false }) {
   </Section>;
 }
 
+function officialWebsite(profile) {
+  // Only render the verified official Rehab origin from the public profile.
+  try {
+    const url = new URL(profile.website_url);
+    return url.protocol === 'https:' && url.hostname === 'alrehabhomeclean.ae' && !url.port && !url.username && !url.password ? url.origin + '/' : null;
+  } catch { return null; }
+}
+
 function BusinessInformation({ data, locale }) {
   const p = data.profile;
   const t = copy[locale];
   const category = data.categories?.[0];
+  const website = officialWebsite(p);
   const cards = [
     { key: 'category', icon: BriefcaseBusiness, label: t.businessType, value: category ? pick(category, locale) : null },
     { key: 'location', icon: MapPin, label: t.location, value: t.mapAddress, href: REHAB_MAP_URL },
     { key: 'hours', icon: Clock3, label: t.hours, value: p.working_hours_ar ? t.workingWeek : null },
     { key: 'coverage', icon: MapPin, label: t.coverage, value: data.areas.map((area) => pick(area, locale)).join(locale === 'ar' ? '، ' : ', ') },
     { key: 'email', icon: Mail, label: t.publicEmail, value: p.public_email, href: p.public_email ? `mailto:${p.public_email}` : null },
+    { key: 'website', icon: Globe, label: locale === 'ar' ? 'الموقع الإلكتروني الرسمي' : 'Official website', value: website ? 'alrehabhomeclean.ae' : null, href: website },
   ].filter((card) => card.value !== null && card.value !== undefined && String(card.value).trim() !== '');
   return <div className="overflow-hidden rounded-2xl border border-[#E1D4BD] bg-white shadow-sm sm:rounded-[1.5rem]">
     <div className="border-b border-[#EDE3CF] bg-[#FFF8E9] px-3 py-2.5 text-xs font-bold text-[#7A5B27] sm:px-5 sm:py-4 sm:text-sm"><ShieldCheck size={16} className="me-2 inline-block align-middle" />{t.verified}</div>
@@ -151,7 +161,8 @@ function Seo({ data, locale, route, detail }) {
   const isEmptySection = !detail && ((route.kind === 'offers' && !data.offers.length) || (route.kind === 'services' && !data.services.length) || (route.kind === 'service-areas' && !data.areas.length));
   const organization = {
     '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': `${REHAB_ORIGIN}/providers/alrehab-home-clean#company`,
-    name: baseName, url: `${REHAB_ORIGIN}${presencePath(locale)}`, telephone: p.phone || undefined,
+    name: baseName, url: officialWebsite(p) || `${REHAB_ORIGIN}${presencePath(locale)}`, telephone: p.phone || undefined,
+    ...(officialWebsite(p) ? { sameAs: [ `${REHAB_ORIGIN}${presencePath('ar')}`, `${REHAB_ORIGIN}${presencePath('en')}` ] } : {}),
     hasMap: REHAB_MAP_URL,
     address: { '@type': 'PostalAddress', streetAddress: 'Building 11, Office 11, Hili Industrial Area', addressLocality: 'Al Ain', addressRegion: 'Abu Dhabi', addressCountry: 'AE' },
     ...(p.logo_url ? { logo: p.logo_url } : {}),

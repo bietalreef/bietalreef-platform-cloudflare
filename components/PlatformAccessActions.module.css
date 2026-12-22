@@ -2,14 +2,10 @@
 .row a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:82px;padding:11px 5px;border:1px solid #E9DFCE;border-radius:14px;background:#fff;color:#24354B;font-size:12px;font-weight:650;text-align:center;transition:background .2s,transform .2s;min-width:0}
 .row a:hover{background:#E9DFCE;transform:translateY(-2px)}
 .row a:focus-visible{outline:3px solid #b49b58;outline-offset:3px}
-.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;overflow:hidden;background:#E9DFCE}
-.mark img{width:32px;height:32px;object-fit:contain}
-.row a:last-child .mark img{object-fit:cover}
-.mark svg{height:24px;width:24px;stroke-width:1.6}
-.compact a{min-height:74px;font-size:11px;padding:9px 4px}
+.row,.row.compact{width:100%;max-width:440px;margin-inline:auto;gap:clamp(4px,1vw,10px)}
+.row a,.row.compact a{min-height:98px;display:grid;grid-template-rows:50px auto;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:5px;padding:8px 2px;font-size:13px;border-color:#dce7f0}
+.mark,.row .markBadge{display:grid;place-items:center;width:100%;height:50px;min-width:0}
+.mark img{display:block;width:46px;height:46px;object-fit:contain;border-radius:10px}
+.row .markBadge img{width:100%;max-width:124px;height:50px;border-radius:0}
+.row a:last-child img{object-fit:cover}
 @media(prefers-reduced-motion:reduce){.row a{transition:none}}
-
-.row,.row.compact{width:100%;max-width:420px;margin-inline:auto;gap:clamp(5px,1vw,10px)}
-.row a,.row.compact a{min-height:92px;font-size:13px;border-color:#dce7f0;gap:6px}
-.row .mark{width:40px;height:40px;border-radius:12px;color:#1667ac;background:#eff7ff}
-.row a:hover{background:#f6fbff}

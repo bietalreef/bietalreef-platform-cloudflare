@@ -12,7 +12,7 @@ export default function PlatformAccessActions({ locale = 'ar', compact = false, 
   ];
   return <div className={`${styles.row} ${compact ? styles.compact : ''} ${className}`} data-platform-access-actions>
     {actions.map(action => <a key={action.href} href={action.href} aria-label={action.title} title={action.title} target={action.external ? '_blank' : undefined} rel={action.external ? 'noopener noreferrer' : undefined}>
-      <span className={styles.mark} aria-hidden="true">{action.badge?<Smartphone/>:action.image?<ShoppingBag/>:<Globe2/>}</span><span>{action.label}</span>
+      <span className={styles.mark} aria-hidden="true"><img src={action.badge ? 'https://play.google.com/intl/'+(en?'en_us':'ar')+'/badges/static/images/badges/'+(en?'en':'ar')+'_badge_web_generic.png' : action.image || '/icons/logo-512.webp'} alt="" width={action.badge?120:48} height={48} loading="lazy"/></span><span>{action.label}</span>
     </a>)}
   </div>;
 }

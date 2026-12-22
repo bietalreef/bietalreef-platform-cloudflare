@@ -13,8 +13,8 @@ const examples=[
  ['Shop','Reply to a customer asking about delivery.','I check the published shipping policy.','Sales assistant','Drafts a reply based on approved store terms.','Share delivery details with the customer on WhatsApp']],
  [Wrench,['صيانة','جهّز عرض سعر لصيانة مكيّف في العين.','أحدّد الخدمة وأراجع الأسعار المعتمدة.','موظف عروض الأسعار','يجهّز مسودة بتكلفة الزيارة وما تشمله.','إرسال مسودة العرض للعميل بالبريد'],
  ['Maintenance','Quote for AC maintenance in Al Ain.','I check the service and approved rates.','Quotation assistant','Prepares a draft with the call-out fee and scope.','Email the estimate to the customer']],
- [Utensils,['مطعم','تابع حجز العشاء لستة أشخاص.','أراجع وقت الحجز وسعة الطاولات.','موظف الحجوزات','يجهّز تفاصيل الحجز للضيف.','إرسال طلب تأكيد الحجز للضيف'],
- ['Restaurant','Follow up on a dinner reservation for six.','I check the booking time and table capacity.','Booking assistant','Prepares the reservation details.','Ask the guest to confirm the booking']]
+ [Utensils,['مطعم','عندي حجز لستة أشخاص الساعة ٨. جهّز التأكيد.','أراجع وقت الحجز وسعة الطاولات.','موظف الحجوزات','يجهّز رسالة للضيف «نؤكد حجزكم لستة أشخاص الساعة ٨ مساءً؟»','إرسال طلب تأكيد الحجز للضيف'],
+ ['Restaurant','Prepare a confirmation for six guests at 8 pm.','I check the booking time and table capacity.','Booking assistant','Prepares the reservation details.','Ask the guest to confirm the booking']]
 ];
 
 export function ActivityDemo({en=false, compact=false}){
@@ -25,26 +25,26 @@ export function ActivityDemo({en=false, compact=false}){
  const path=en?'/en':'';
  const steps=[
   [UserRound,en?'You':'صاحب النشاط',request],
-  [Sparkles,en?'Weyaak, your personal advisor':'وياك، مستشارك الشخصي',plan],
+  [Sparkles,en?'Weyaak, your business advisor':'وياك، مستشار أعمالك',plan],
   [BriefcaseBusiness,role,task],
   [ShieldCheck,en?'Your approval':'بموافقتك',action]
  ];
  return <section id="activity" className={css.demo} dir={en?'ltr':'rtl'} aria-labelledby="activity-heading">
   <div className={css.lead}>
    <span className={css.kicker}>{en?'Interactive example':'مثال تفاعلي'}</span>
-   <h2 id="activity-heading">{en?'What would Weyaak do for you?':'شو يقدر وياك يسوّي لنشاطك؟'}</h2>
-   <p>{en?'Pick a business. Follow a single task from your instruction to the decision you make.':'اختَر نشاطك وشوف مين يتولّى المهمة، ومتى يرجع لك القرار.'}</p>
+   <h2 id="activity-heading">{en?'How does Weyaak manage your digital team?':'كيف يدير وياك فريقك الرقمي؟'}</h2>
+   <p>{en?'Activate Weyaak first, then choose your digital employees. Try a task and see what needs your approval.':'أول خطوة تفعّل وياك، وبعدها تختار موظفينك الرقميين. جرّب مثال من نشاطك وشوف إيش يجهّز الموظف وإيش يحتاج موافقتك.'}</p>
    <div className={css.options} role="group" aria-label={en?'Business type':'نوع النشاط'}>
     {examples.map(([Icon,ar,eng],i)=><button key={ar[0]} type="button" aria-pressed={index===i} onClick={()=>{pick(i);choose('')}}><Icon aria-hidden="true" size={19}/>{(en?eng:ar)[0]}</button>)}
    </div>
-   {compact&&<Link className={css.primary} href={path+'/weyaak-ai'}>{en?'Explore the personal agent':'اكتشف وكيلك الشخصي'}</Link>}
+   {compact&&<Link className={css.primary} href={path+'/weyaak-ai'}>{en?'Explore the team and plans':'استكشف الفريق والباقات'}</Link>}
   </div>
   <div aria-live="polite" className={css.flow}>
    {steps.map(([Icon,title,detail],i)=><div key={i}>
      {i>0&&<ArrowDown className={css.arrow} aria-hidden="true" size={18}/>}
-     <div className={css.step} data-active={i===1}><Icon size={23} aria-hidden="true"/><div><strong>{title}</strong><span>{detail}</span></div></div>
+     <div className={css.step} data-active={i===1}>{i===1?<img src="/images/weyaak-home.jpg" alt="" width="34" height="34" style={{width:34,height:34,objectFit:'contain',borderRadius:8,flexShrink:0}}/>:<Icon size={23} aria-hidden="true"/>}<div><strong>{title}</strong><span>{detail}</span></div></div>
    </div>)}
-   {!compact&&<><div className={css.options}>
+   {<><div className={css.options}>
     <button type="button" aria-pressed={decision==='ok'} onClick={()=>choose('ok')}><Check size={18}/>{en?'Simulate approval':'جرّب الموافقة'}</button>
     <button type="button" aria-pressed={decision==='edit'} onClick={()=>choose('edit')}>{en?'Return for edits':'طلب تعديل'}</button>
    </div><small>{decision==='ok'?(en?'Approved in this demo only. Nothing was sent.':'تمت الموافقة في المثال فقط. لم تُرسل أي رسالة.'):decision==='edit'?(en?'The draft goes back to the employee for review.':'ترجع المسودة للموظف للتعديل قبل عرضها عليك مجددًا.'):(en?'Demo only. No external action.':'تجربة توضيحية بلا إرسال أو تنفيذ فعلي.')}</small></>}

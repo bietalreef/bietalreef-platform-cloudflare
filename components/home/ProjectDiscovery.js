@@ -133,7 +133,7 @@ export default function ProjectDiscovery({ locale = 'ar' }) {
       <div className={styles.introText}>
         <h1 id="project-home-title">{en ? 'Biet Al Reef' : 'منصة بيت الريف'}</h1>
         <p>{en ? 'Building a villa or updating a room? Explore services and specialists across the UAE.' : 'تبني فيلا أو تجدّد مجلسك؟ اكتشف الخدمات والمختصين في منطقتك.'}</p>
-        <div className={styles.actions}><Link className={styles.primary} href={askHref}><Sparkles aria-hidden="true" />{t.ask}</Link><ScrollToSection className={styles.secondary} target="service-discovery"><Search aria-hidden="true" />{t.service}</ScrollToSection><Link className={styles.secondary} href={`${prefix}/uae`}><MapPin aria-hidden="true" />{t.city}</Link></div>
+        <div className={styles.actions}><Link className={styles.primary} href={askHref}><img src="/images/weyaak-home.jpg" alt="" width="34" height="34" style={{width:34,height:34,objectFit:'contain',borderRadius:8,flexShrink:0}}/>{t.ask}</Link><ScrollToSection className={styles.secondary} target="service-discovery"><Search aria-hidden="true" />{t.service}</ScrollToSection><Link className={styles.secondary} href={`${prefix}/uae`}><MapPin aria-hidden="true" />{t.city}</Link></div>
       </div>
     </section>
 

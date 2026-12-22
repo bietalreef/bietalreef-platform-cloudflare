@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpLeft, Bot, Mic, Search, ShieldCheck, Store } from 'lucide-react';
+import { ArrowUpLeft, Mic, Search, ShieldCheck, Store } from 'lucide-react';
 import { DIRECTORY_SECTORS, UAE_MAIN_SECTORS } from '../data/directoryDiscovery';
 import { suggestDirectorySector } from '../lib/directoryGuide';
 import styles from './DirectoryActionPanel.module.css';
@@ -31,8 +31,8 @@ export function DirectoryAssistant({ locale, onSelectSector }) {
     catch { recognition.current = null; setVoiceStatus(en ? 'Voice input was unavailable. You can type instead.' : 'تعذّر التقاط الصوت، ويمكنك كتابة احتياجك.'); }
   }
   return <section className={styles.assistant} aria-labelledby="assistant-heading">
-    <div className={styles.intro}><span className={styles.icon}><Bot aria-hidden="true" /></span><div>
-      <h2 id="assistant-heading">{en ? 'Not sure where to start? Ask Weyaak' : 'محتار تبدأ من أين؟ وياك يساعدك'}</h2>
+    <div className={styles.intro}><span className={styles.icon}><img src="/images/weyaak-home.jpg" alt="" width="34" height="34" style={{width:34,height:34,objectFit:'contain',borderRadius:8,flexShrink:0}}/></span><div>
+      <h2 id="assistant-heading">{en ? 'Weyaak, your digital advisor' : 'وياك، مستشارك الرقمي'}</h2>
       <p>{en ? 'Describe your need for a suggested specialty, then choose your location.' : 'اكتب احتياجك لنقترح التخصص الأقرب، ثم اختر موقعك.'}</p>
     </div></div>
     <form onSubmit={(event) => { event.preventDefault(); setSuggestion(suggestDirectorySector(input)); }} className={styles.form}>
@@ -47,7 +47,7 @@ export function DirectoryAssistant({ locale, onSelectSector }) {
       const item = UAE_MAIN_SECTORS.find((sector) => sector.slug === slug);
       return <button type="button" key={slug} onClick={() => onSelectSector(slug)}>{item.name[locale]}</button>;
     })}</div>
-    <p className={styles.fullAssistant}><Link href={`${en ? '/en' : ''}/weyaak`}>{en ? 'Discover Weyaak in the app' : 'تعرّف على وياك في التطبيق'}</Link></p>
+    <p className={styles.fullAssistant}><Link href={`${en ? '/en' : ''}/weyaak`}>{en ? 'Chat with Weyaak' : 'افتح محادثة وياك'}</Link></p>
   </section>;
 }
 

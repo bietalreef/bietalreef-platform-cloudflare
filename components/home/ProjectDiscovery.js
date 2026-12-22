@@ -1,3 +1,4 @@
+import TechnologyStrip from './TechnologyStrip';
 import { ActivityDemo } from '../WeyaakGuide';
 import ScrollToSection from '../ScrollToSection';
 import { useEffect, useState } from 'react';
@@ -140,6 +141,7 @@ export default function ProjectDiscovery({ locale = 'ar' }) {
       {gateways.map(([url,Icon,label])=><Link key={label} href={url}>{url===askHref?<Image unoptimized src="/images/weyaak-home.jpg" alt="" width={32} height={32}/>:<Icon aria-hidden="true"/>}<span>{label}</span></Link>)}
     </nav>
 
+    <TechnologyStrip en={en} />
     <HomeSectorShowcase locale={en ? 'en' : 'ar'} />
 
     <section id="service-discovery" className={`${styles.section} ${styles.serviceSection}`} aria-labelledby="service-title"><div className={styles.sectionHead}><div><span className={styles.eyebrow}>{en ? 'START WITH YOUR NEED' : 'ابدأ من احتياجك'}</span><h2 id="service-title">{t.services}</h2></div><Link href={`${prefix}/services`} className={styles.textLink}>{t.all}<Arrow aria-hidden="true"/></Link></div><label className={styles.categorySearch}><Search aria-hidden="true"/><span className="sr-only">{t.searchLabel}</span><input value={query} onChange={event=>{discoveryState.query=event.target.value;setQuery(event.target.value)}} placeholder={t.searchPlaceholder} type="search" maxLength={100}/></label><div className={styles.serviceGrid}>{visible.map(item => <Link key={item.slug} href={`${prefix}${en ? '/categories/' : '/services/'}${item.slug}`} className={styles.service}><span className={styles.servicePhoto} aria-hidden="true"><img src={serviceImages[item.slug]?.mobile || serviceImages[item.slug]?.desktop || '/images/gateway/services-offers-gateway.webp'} alt="" width="160" height="100" loading="lazy" decoding="async"/></span><b>{en?item.nameEn:item.nameAr}</b><Arrow aria-hidden="true"/></Link>)}</div>{!visible.length&&<p role="status" className={styles.empty}>{t.noMatch}</p>}{!term&&available.length>6&&<button type="button" aria-expanded={showAll} className={styles.showAll} onClick={()=>{discoveryState.showAll=!showAll;setShowAll(!showAll)}}>{showAll?(en?'Show fewer':'عرض أقل'):t.all}<ChevronDown aria-hidden="true"/></button>}</section>

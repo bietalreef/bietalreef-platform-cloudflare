@@ -16,7 +16,7 @@ export default function TechnologyStrip({en}) {
 
   return <section className="br-tech" aria-labelledby="tech-title" dir={en?'ltr':'rtl'}>
     <h2 id="tech-title">{en?'Accredited partners':'شركاء معتمدون'}</h2>
-    <a className="br-partner" href={en?'/en/google-cloud-biet-alreef':'/google-cloud-biet-alreef'}><Mark index={4}/><strong>Google Cloud Partner Advantage</strong><span>{en?'Google Cloud services':'خدمات Google Cloud'}</span></a>
+    <a className="br-partner" href={en?'/en/google-cloud-biet-alreef':'/google-cloud-biet-alreef'}><Mark index={4}/><strong>{en?'Member of Google Cloud Partner Advantage':'عضو في برنامج Google Cloud Partner Advantage'}</strong><span>{en?'Google Cloud services':'خدمات Google Cloud'}</span></a>
     <h3 style={{fontWeight:700,marginBlock:'20px 6px'}}>{en?'Apps and integrations':'التطبيقات والتكاملات'}</h3>
     <p>{en?'Our apps on Meta and TikTok, the Weyaak extension in ChatGPT, and the technologies we use.':'تطبيقاتنا على Meta وTikTok، وإضافة وياك في ChatGPT، والتقنيات التي نستخدمها.'}</p>
     <div className="br-loop" dir="ltr"><div className="br-track">{[0,1].map(copy=><div key={copy} className="br-rail" aria-hidden={!!copy}>{brands.map((name,i)=><span key={name}><Mark index={i} copy={copy}/>{name}</span>)}</div>)}</div></div>

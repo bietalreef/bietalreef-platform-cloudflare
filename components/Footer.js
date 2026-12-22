@@ -1,3 +1,4 @@
+import TechnologyStrip from './home/TechnologyStrip';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
@@ -148,6 +149,7 @@ export default function Footer({ locale = 'ar', contextualFooter = null, hideEmi
 
   return (
     <>
+      {pathParts.some(part=>part!=='en') && <TechnologyStrip en={language==='en'} />}
       <footer className="border-t border-[#E6DCC8] bg-white text-gray-900" dir={t.dir} role="contentinfo">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           {contextualFooter || (hideEmirateContext ? null : isAlAin ? <AlAinAreasFooter locale={language} anchorId={pathParts.length === uaeIndex + 3 ? 'districts' : undefined} /> : activeEmirate?.slug === 'abu-dhabi' ? null : <EmirateFooterContext language={language} emirate={activeEmirate} />)}

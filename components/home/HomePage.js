@@ -1,4 +1,4 @@
-import TechnologyStrip from './TechnologyStrip';
+
 import { useEffect, useState } from 'react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
@@ -103,7 +103,7 @@ export default function HomePage({ locale = 'ar' }) {
         </aside>}
         <ProjectDiscovery locale={language} />
       </main>
-      <TechnologyStrip en={isEnglish} />
+
       <Footer locale={language} showRequestCTA={false} />
     </div>
   </>;

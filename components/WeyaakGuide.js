@@ -25,7 +25,7 @@ export function ActivityDemo({en=false, compact=false}){
  const path=en?'/en':'';
  const steps=[
   [UserRound,en?'You':'صاحب النشاط',request],
-  [Sparkles,en?'Your personal Weyaak agent':'وكيل وياك الشخصي',plan],
+  [Sparkles,en?'Weyaak, your personal advisor':'وياك، مستشارك الشخصي',plan],
   [BriefcaseBusiness,role,task],
   [ShieldCheck,en?'Your approval':'بموافقتك',action]
  ];
@@ -118,8 +118,8 @@ export default function WeyaakGuide({en=false}){
   </section>
   <section id="team" className={css.block}><h2>{text('مين يعمل إيه؟','Who does what?')}</h2>
     <div className={css.grid}>
-      <article><strong>{text('وياك العام · مجاني','Public Weyaak · Free')}</strong><p>{text('يساعد الزائر في اكتشاف الخدمات من المعلومات المنشورة، بلا ذاكرة شخصية أو وصول لمكتبك.','Helps visitors explore public services without personal memory or access to your office.')}</p><Link href={path+'/weyaak'}>{text('افتح وياك العام','Open public Weyaak')}</Link></article>
-      <article><strong>{text('وكيلك الشخصي','Your personal agent')}</strong><p>{text('داخل حسابك المؤهل، ينظّم المهام ويدير الموظفين بذاكرة وصلاحيات تخص نشاطك.','Organises work and manages employees within your eligible account and permissions.')}</p></article>
+      <article><strong>{text('وياك · مستشارك الرقمي','Weyaak · Your digital advisor')}</strong><p>{text('يساعد الزائر في اكتشاف الخدمات من المعلومات المنشورة، بلا ذاكرة شخصية أو وصول لمكتبك.','Helps visitors explore public services without personal memory or access to your office.')}</p><Link href={path+'/weyaak'}>{text('افتح وياك العام','Open public Weyaak')}</Link></article>
+      <article><strong>{text('مستشارك الشخصي','Your personal advisor')}</strong><p>{text('داخل حسابك المؤهل، ينظّم المهام ويدير الموظفين بذاكرة وصلاحيات تخص نشاطك.','Organises work and manages employees within your eligible account and permissions.')}</p></article>
       <article><strong>{text('الموظف الرقمي','Digital employee')}</strong><p>{text('ينفّذ تخصصًا محددًا بأدوات وحصة وصلاحيات، بلا ذاكرة مستقلة.','Uses assigned tools, permissions and quota for one specialty without independent memory.')}</p></article>
     </div>
     <a href="https://play.google.com/store/apps/details?id=ae.bietalreef.app">{text('حمّل تطبيق بيت الريف على Android','Get Biet Al Reef for Android')}</a>

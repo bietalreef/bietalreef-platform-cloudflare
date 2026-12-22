@@ -44,9 +44,9 @@ const copy = {
     services: 'ما الخدمة التي تحتاجها؟', all: 'جميع الخدمات', noMatch: 'لا يوجد قسم مطابق. استعرض كل الخدمات أو جرّب كلمة أخرى.',
     places: 'ابدأ من المكان', placesText: 'الوصول إلى دليل الإمارة والمدن ومناطق الخدمة.',
     identity: 'نشاط واحد. هوية واحدة.', identityText: 'اسم نشاطك وصورك وخدماتك من حسابك الرسمي. يتغير أسلوب العرض حسب القناة، وتبقى الهوية مرتبطة بالأصل نفسه.',
-    appTitle: 'التطبيق', appText: 'أنشئ بياناتك وعناصرك، وأدر أدواتك حسب اشتراكك.', marketTitle: 'السوق', marketText: 'تجربة لاكتشاف المنتجات والخدمات والعروض المعتمدة للقناة.', platformTitle: 'المنصة', platformText: 'حضور تفصيلي يربط نشاطك بتخصصك ومناطق خدمتك.',
+    appTitle: 'التطبيق', appText: 'وياك، مستشار أعمالك داخل التطبيق. نظّم مهامك حسب باقتك.', marketTitle: 'السوق', marketText: 'تجربة لاكتشاف المنتجات والخدمات والعروض المعتمدة للقناة.', platformTitle: 'المنصة', platformText: 'حضور تفصيلي يربط نشاطك بتخصصك ومناطق خدمتك.',
     work: 'لصاحب النشاط', workTitle: 'ابنِ حضورك من حسابك.', workText: 'استكمل بياناتك، وفعّل أدوات باقتك، ثم أنشئ خدماتك ومنتجاتك وعروضك من التطبيق. ظهورها في السوق والمنصة يتبع صلاحية ومراجعة كل قناة.',
-    openApp: 'افتح تطبيق الأعمال', editions: 'إصدارات التطبيق', weyaak: 'وياك، بيتك التقني الآمن', weyaakText: 'ابحث عن مختص أو استكشف خدمات منطقتك. ولتجهيز طلب رسمي، كمّل في التطبيق.', ask: 'ابدأ مع وياك',
+    openApp: 'افتح تطبيق الأعمال', editions: 'إصدارات التطبيق', weyaak: 'وياك، مستشارك الرقمي', weyaakText: 'ابحث عن مختص أو استكشف خدمات منطقتك. ولتجهيز طلب رسمي، كمّل في التطبيق.', ask: 'ابدأ مع وياك',
     projectImage: 'عمارة إماراتية معاصرة — صورة تعريفية للمنصة وليست إعلان عقار', imageCaption: 'من الفكرة إلى المساحة التي تناسبك',
     locations: ['العين', 'أبوظبي', 'دبي'],
     gateways: ['دليل الإمارات', 'استعرض الشركات', 'الخدمات والعروض', 'سوق بيت الريف'],
@@ -60,9 +60,9 @@ const copy = {
     services: 'What service do you need?', all: 'All services', noMatch: 'No matching category. Explore all services or try another word.',
     places: 'Start with a place', placesText: 'Explore emirate directories, cities and service coverage.',
     identity: 'One business. One identity.', identityText: 'Your business name, images and services start from your official account. Each channel presents that same identity in its own context.',
-    appTitle: 'App', appText: 'Create your information and items. Manage tools according to your subscription.', marketTitle: 'Marketplace', marketText: 'Discover products, services and offers approved for this channel.', platformTitle: 'Platform', platformText: 'A detailed presence connecting your business with specialties and service areas.',
+    appTitle: 'App', appText: 'Meet Weyaak, your business advisor in the app. Manage tasks according to your plan.', marketTitle: 'Marketplace', marketText: 'Discover products, services and offers approved for this channel.', platformTitle: 'Platform', platformText: 'A detailed presence connecting your business with specialties and service areas.',
     work: 'FOR BUSINESS OWNERS', workTitle: 'Build your presence from your account.', workText: 'Complete your information, activate your plan tools and create services, products and offers in the app. Marketplace and platform visibility follows each channel’s permissions and review.',
-    openApp: 'Open the business app', editions: 'App editions', weyaak: 'Weyaak, your secure digital home', weyaakText: 'Find a specialist or explore local services. Continue in the app for a formal request.', ask: 'Start with Weyaak',
+    openApp: 'Open the business app', editions: 'App editions', weyaak: 'Weyaak, your digital advisor', weyaakText: 'Find a specialist or explore local services. Continue in the app for a formal request.', ask: 'Start with Weyaak',
     projectImage: 'Contemporary UAE architecture — platform illustration, not a property listing', imageCaption: 'From your idea to a space that fits',
     locations: ['Al Ain', 'Abu Dhabi', 'Dubai'],
     gateways: ['UAE Directory', 'Explore businesses', 'Services & Offers', 'Biet Al Reef Market'],
@@ -97,11 +97,7 @@ function HeroGallery({ locale }) {
     {heroSlides.map((photo, i) => <figure key={photo.desktop} className={styles.frame} data-active={i === active} aria-hidden={i !== active}>
       <ResponsivePhoto photo={photo} locale={locale} priority={i === 0} />
     </figure>)}
-    <div className={styles.galleryControls}>
-      {heroSlides.map((photo, i) => <button key={photo.desktop} aria-label={photo.title[locale]} aria-pressed={i === active}
-        onClick={() => { setActive(i); setPaused(true); }}><span /></button>)}
-      <button aria-label={paused ? (locale === 'ar' ? 'تشغيل' : 'Play') : (locale === 'ar' ? 'إيقاف مؤقت' : 'Pause')} onClick={() => setPaused(!paused)}>{paused ? '▶' : 'Ⅱ'}</button>
-    </div>
+
   </div>;
 }
 

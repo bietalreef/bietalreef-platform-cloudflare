@@ -138,7 +138,7 @@ export default function WeyakChat() {
   },[router.query?.lang]);
   const locale = manualLocale || initialLanguage || siteLanguage;
   const t = copy[locale];
-  const homeLine = {ar:'بيتك التقني الآمن',en:'Your secure digital home',hi:'आपका सुरक्षित डिजिटल घर',ur:'آپ کا محفوظ ڈیجیٹل گھر',bn:'আপনার নিরাপদ ডিজিটাল ঘর'}[locale];
+  const homeLine = {ar:'مستشارك الرقمي',en:'Your digital advisor',hi:'आपका डिजिटल सलाहकार',ur:'آپ کا ڈیجیٹل مشیر',bn:'আপনার ডিজিটাল পরামর্শক'}[locale];
   const [open, setOpen] = useState(false);
   const [portal, setPortal] = useState(null);
   const [context, setContext] = useState({});

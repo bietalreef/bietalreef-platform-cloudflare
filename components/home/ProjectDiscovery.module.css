@@ -79,3 +79,8 @@
 .actions:has(> :nth-child(3)) svg{width:22px;height:22px;flex:none}
 .actions:not(:has(> :nth-child(3))) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
 .actions:not(:has(> :nth-child(3))) a{padding-inline:6px;text-align:center;min-width:0}
+
+.sectorMedia .sectorSlides{display:grid;overflow:hidden;scroll-snap-type:none}
+.sectorSlides .sectorSlide{grid-area:1/1;width:100%;opacity:0;transition:opacity 1.2s ease-in-out}
+.sectorSlides .sectorSlide[aria-hidden=false]{opacity:1}
+@media(prefers-reduced-motion:reduce){.sectorSlides .sectorSlide{transition:none}}

@@ -6,7 +6,7 @@ import Head from 'next/head';
 const SITE_URL = 'https://bietalreef.ae';
 
 export default function EnglishWeyaakPage() {
-  const title = 'Weyaak Smart Assistant | Biet Al Reef';
+  const title = 'Weyaak | Your digital advisor | Biet Al Reef';
   const description = 'Download the Biet Al Reef app and use Weyaak to manage business tasks, find services and organise requests in the UAE.';
 
   return (

@@ -1,5 +1,5 @@
-import Image from 'next/image';
-import { Globe2 } from 'lucide-react';
+
+import { Globe2, Smartphone, ShoppingBag } from 'lucide-react';
 import { GOOGLE_PLAY_URL, MARKET_URL, PROVIDERS_APP_URL } from '../lib/platformUrls';
 import styles from './PlatformAccessActions.module.css';
 
@@ -12,7 +12,7 @@ export default function PlatformAccessActions({ locale = 'ar', compact = false, 
   ];
   return <div className={`${styles.row} ${compact ? styles.compact : ''} ${className}`} data-platform-access-actions>
     {actions.map(action => <a key={action.href} href={action.href} aria-label={action.title} title={action.title} target={action.external ? '_blank' : undefined} rel={action.external ? 'noopener noreferrer' : undefined}>
-      <span className={action.badge ? `${styles.mark} ${styles.markBadge}` : styles.mark}>{action.badge ? <img src={en ? 'https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' : 'https://play.google.com/intl/en_us/badges/static/images/badges/ar_badge_web_generic.png'} alt="Google Play" width="120" height="46" loading="lazy" decoding="async" className="h-auto w-[116px] object-contain" /> : action.image ? <Image src={action.image} alt="" width={32} height={32} /> : <Globe2 aria-hidden="true" />}</span><span>{action.label}</span>
+      <span className={styles.mark} aria-hidden="true">{action.badge?<Smartphone/>:action.image?<ShoppingBag/>:<Globe2/>}</span><span>{action.label}</span>
     </a>)}
   </div>;
 }

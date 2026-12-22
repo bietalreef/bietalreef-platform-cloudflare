@@ -7,7 +7,7 @@ import SEOHead from '../components/SEOHead';
 const SITE_URL = 'https://bietalreef.ae';
 
 export default function WeyaakPage() {
-  const title = 'وياك | مساعد بيت الريف الذكي';
+  const title = 'وياك | مستشارك الرقمي';
   const description = 'حمّل تطبيق بيت الريف وتحدث مع وياك لإدارة أعمالك والبحث في الخدمات وتنظيم طلبك داخل دولة الإمارات.';
 
   return (
@@ -15,7 +15,7 @@ export default function WeyaakPage() {
       <SEOHead
         title={title}
         description={description}
-        keywords="وياك, Weyaak, مساعد بيت الريف, الشركات والمهنيون, خدمات الإمارات"
+        keywords="وياك, Weyaak, مستشارك الرقمي, الشركات والمهنيون, خدمات الإمارات"
         canonicalPath="/weyaak"
         ogImage={`${SITE_URL}/og-weyaak.jpg`}
         structuredData={{

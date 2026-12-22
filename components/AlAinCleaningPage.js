@@ -43,7 +43,7 @@ export default function AlAinCleaningPage({model}) {
   const [chosenService,setChosenService]=useState(service||'');
   const hub=localPath({locale,category:'cleaning-services'});
   const detailsHref=slug=>localPath({locale,category:'cleaning-services',service:slug});
-  const quoteHref=`${prefix}/request-quote?${new URLSearchParams({city:'al-ain',category:'cleaning-services',...(chosenService?{service:chosenService}:{}),...(district?{area:district}:{})})}`;
+  const quoteHref=`${prefix}/weyaak?${new URLSearchParams({city:'al-ain',category:'cleaning-services',...(chosenService?{service:chosenService}:{}),...(district?{area:district}:{})})}`;
   const exactMatch = !service || providers.length>0;
   const viewProviders=(exactMatch?providers:relatedProviders).filter(p=>!district||p.coverage.some(c=>c.approved&&c.city==='al-ain'&&c.areas.includes(district)));
   const linkMore=(slug)=>detailsHref(slug);

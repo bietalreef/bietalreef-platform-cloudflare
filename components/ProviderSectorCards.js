@@ -34,7 +34,7 @@ export default function ProviderSectorCards({ locale = 'ar' }) {
               {guide.sections.map(([heading, text]) => <div key={heading}><h3>{heading}</h3><p>{text}</p></div>)}
               <h3>{en ? 'Explore this sector' : 'استكشف تخصصات هذا القسم'}</h3>
               {choices.map(choice => <p key={choice.slug}><Link href={choice.href}>{choice.name}</Link></p>)}
-              <p><Link href={`${prefix}/request-quote`}>{en ? 'Prepare a quotation request' : 'جهّز طلب عرض سعر'}</Link></p>
+              <p><Link href={`${prefix}/weyaak`}>{en ? 'Prepare a quotation request' : 'جهّز طلب عرض سعر'}</Link></p>
               {['general-contracting','interior-design'].includes(sector.slug) && <><h3>{en ? 'Official references' : 'مراجع رسمية'}</h3>
                 <p><a href="https://u.ae/en/information-and-services/justice-safety-and-the-law/building-safety" target="_blank" rel="noopener noreferrer">{en ? 'UAE Government: building safety' : 'حكومة الإمارات: سلامة المباني'}</a></p>
                 <p><a href="https://pages.dmt.gov.ae/en/Engineering-Firms" target="_blank" rel="noopener noreferrer">{en ? 'Abu Dhabi: engineering firms with valid classification' : 'أبوظبي: الشركات الهندسية ذات التصنيف الساري'}</a></p></>}

@@ -32,7 +32,7 @@ export default function AlAinContentPage({ model }) {
   const action = 'inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#173F35] px-5 py-3 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4';
   const outline = 'inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#D8C8AA] bg-white px-5 py-3 font-bold text-[#173F35]';
   const track = (event, provider) => void trackPublicEvent('click', { metadata: { local_event: event, locale, source_page: path, city: 'al-ain', category, service: service || '', provider_id: provider.id, provider_slug: provider.slug } });
-  const quote = provider => `${en ? '/en' : ''}/request-quote?${new URLSearchParams({ city: 'al-ain', category, ...(service ? { service } : {}), ...(provider ? { provider: provider.slug } : {}) })}`;
+  const quote = provider => `${en ? '/en' : ''}/weyaak?${new URLSearchParams({ city: 'al-ain', category, ...(service ? { service } : {}), ...(provider ? { provider: provider.slug } : {}) })}`;
   return <>
     <SEOHead title={model.title} description={model.description} canonicalPath={path} alternatePath={model.alternates.en.replace('https://bietalreef.ae', '')} noIndex={!model.indexable} noIndexFollow structuredData={model.schema} breadcrumbs={model.breadcrumbs} />
     <div dir={en ? 'ltr' : 'rtl'} lang={locale} className={`${styles.page} min-h-screen bg-[#FCFCF8] text-[#1D2E22]`}>

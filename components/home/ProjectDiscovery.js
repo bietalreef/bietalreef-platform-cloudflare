@@ -1,3 +1,4 @@
+import { ActivityDemo } from '../WeyaakGuide';
 import ScrollToSection from '../ScrollToSection';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -152,6 +153,7 @@ export default function ProjectDiscovery({ locale = 'ar' }) {
     <section className={`${styles.section} ${styles.places}`} aria-labelledby="places-title"><div><span className={styles.eyebrow}>{en ? 'NEAR YOUR PROJECT' : 'أقرب لمشروعك'}</span><h2 id="places-title">{t.places}</h2><p>{t.placesText}</p></div><label className="block"><span className="sr-only">{t.city}</span><select className="my-2 rounded-xl border border-slate-300 bg-white p-3" value={location} onChange={e=>{discoveryState.location=e.target.value;setLocation(e.target.value)}}><option value="">{t.city}</option>{["al-ain","abu-dhabi","dubai"].map((slug,i)=><option key={slug} value={slug}>{t.locations[i]}</option>)}</select></label><div className={styles.locationLinks}>{locations.map((href,i)=><Link key={href} href={`${prefix}${href}`}><MapPin aria-hidden="true"/>{t.locations[i]}<Arrow aria-hidden="true"/></Link>)}</div></section>
 
     <section className={`${styles.section} ${styles.weyaak}`} aria-labelledby="home-weyaak-title"><div className={styles.weyaakMark}><Image src="/icons/logo-512.webp" alt="" width={62} height={62}/></div><div><span className={styles.eyebrow}>{en?'WEYAAK':'وياك'}</span><h2 id="home-weyaak-title">{t.weyaak}</h2><p>{t.weyaakText}</p></div><Link className={styles.primary} href={askHref}>{t.ask}<Arrow aria-hidden="true"/></Link></section>
+    <ActivityDemo en={en} compact/>
 
     <section className={styles.section} aria-labelledby="identity-title"><div className={styles.sectionHead}><div><span className={styles.eyebrow}>{en?'CONNECTED CHANNELS':'قنوات مترابطة'}</span><h2 id="identity-title">{t.identity}</h2><p>{t.identityText}</p></div></div><div className={styles.channelGrid}>{[[Smartphone,t.appTitle,t.appText,`${prefix}/web-app`],[ShoppingBag,t.marketTitle,t.marketText,MARKET_URL],[Globe2,t.platformTitle,t.platformText,`${prefix}/how-it-works`]].map(([Icon,title,text,href])=><Link key={title} href={href} className={styles.channel}><Icon aria-hidden="true"/><h3>{title}</h3><p>{text}</p><Arrow aria-hidden="true"/></Link>)}</div></section>
 

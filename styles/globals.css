@@ -349,7 +349,7 @@ html{scroll-behavior:smooth}
 @media(max-width:560px){.wy-panel[data-typing=true]{border-radius:14px;width:100%;inset-inline:0;top:calc(var(--wy-offset,0px) + env(safe-area-inset-top));height:calc(var(--wy-visible,100dvh) - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
 .wy-panel[data-compact=true]>footer :is(p,div){display:none}
 .wy-panel[data-compact=true]>footer,.wy-panel[data-compact=true]>header{padding-block:4px}
-@media(max-width:350px){.wy-panel>header img{display:none}.wy-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:350px){.wy-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .wy-panel[data-typing=true] {inset-inline-end:max(12px,env(safe-area-inset-right))}
 .wy-panel>header,.wy-panel>footer,.wy-panel textarea,.wy-panel select{direction:inherit;text-align:start}
@@ -393,8 +393,7 @@ html:has(.wy-screen),body:has(.wy-screen){overflow:hidden;overscroll-behavior:no
  .wy-panel[data-view=quick],.wy-panel[data-view=quick][data-typing=true]{inset-inline:0;top:var(--wy-offset,0px);height:var(--wy-visible,100dvh);width:100%;border:0;border-radius:0;padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom)}
  .br-action-pair>:is(a,button){flex-direction:column;gap:6px}
  .br-action-pair button svg:last-child:not(:first-child){display:none}
- .wy-launch{width:46px;height:46px}
- .wy-launch img{width:32px;height:32px}
+
 }
 
 body.locale-en .wy-panel[dir=rtl] :is(h2,p,span,a,button,textarea,select),body.locale-en [data-weyaak-suggestion][dir=rtl] button{direction:rtl!important}
@@ -410,3 +409,13 @@ body.locale-en .wy-panel[dir=rtl] :is(h2,p,span,a,button,textarea,select),body.l
 .wy-panel>footer small{display:block;font-size:12px;line-height:1.3}
 .wy-panel>footer form button:disabled{opacity:.5}
 @media(max-width:380px){.wy-panel>footer{padding:6px}.wy-panel>footer form{gap:0}.wy-panel>footer form textarea{font-size:16px!important}}
+
+button.wy-launch{width:54px;height:54px;border:1px solid #e4cf99;border-radius:15px;background:#fff;padding:0;box-shadow:0 4px 16px #102f5130}
+.wy-launch img{width:100%;height:100%;object-fit:contain;border-radius:inherit}
+.wy-panel>header img.wy-door{display:block;flex:none;width:42px;height:42px;border-radius:11px;object-fit:contain}
+.wy-panel>header h2{min-width:0;line-height:1.3}
+.wy-panel>header small{display:block;font-size:12px;font-weight:500;line-height:1.5;color:#315374;overflow-wrap:anywhere}
+.wy-panel>header select{max-width:min(32%,8rem)!important}
+@media(max-width:400px){.wy-panel>header{padding:6px}.wy-panel>header img.wy-door{width:34px;height:34px}}
+@media(prefers-reduced-motion:no-preference){.wy-door{animation:wyDoorLight 950ms ease-out 1}}
+@keyframes wyDoorLight{40%{filter:brightness(1.15) drop-shadow(0 0 5px #e8b94499)}}

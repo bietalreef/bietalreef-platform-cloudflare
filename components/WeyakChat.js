@@ -138,6 +138,7 @@ export default function WeyakChat() {
   },[router.query?.lang]);
   const locale = manualLocale || initialLanguage || siteLanguage;
   const t = copy[locale];
+  const homeLine = {ar:'بيتك التقني الآمن',en:'Your secure digital home',hi:'आपका सुरक्षित डिजिटल घर',ur:'آپ کا محفوظ ڈیجیٹل گھر',bn:'আপনার নিরাপদ ডিজিটাল ঘর'}[locale];
   const [open, setOpen] = useState(false);
   const [portal, setPortal] = useState(null);
   const [context, setContext] = useState({});
@@ -368,8 +369,8 @@ export default function WeyakChat() {
   }
   const panel = visible && <section ref={panelRef} lang={locale} dir={['ar','ur'].includes(locale)?'rtl':'ltr'} aria-label={t.title} data-view={full?'full':'quick'} className="wy-panel" onKeyDown={event=>{if(event.key==='Escape'){if(document.activeElement===composer.current)composer.current.blur();else closeWindow()}}}>
     <header className="flex shrink-0 items-center gap-2 border-b border-sky-100 bg-sky-50 p-3 text-[#16476a]">
-      <img src="/images/weyaak-logo.svg" alt="" width="40" height="40" className="h-10 w-10 object-contain"/>
-      <h2 className="flex-1 text-lg font-bold">{t.title}</h2>
+      <img src="/images/weyaak-home.jpg" alt="" width="40" height="40" className="wy-door"/>
+      <h2 className="flex-1 text-lg font-bold">{t.title}<small>{homeLine}</small></h2>
       <select aria-label={t.language ?? (locale==='ar'?'لغة المحادثة':'Chat language')} value={locale} onChange={e=>{setManualLocale(e.target.value);try {sessionStorage.setItem('wy.language',e.target.value)} catch {}}} style={{fontSize:16,maxWidth:"45%"}} className="rounded border border-sky-300 bg-white p-2"><option value="ar">العربية</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="bn">বাংলা</option></select>
       <button type="button" aria-label={mediaTexts[4]} title={mediaTexts[4]} className="rounded-full p-2 hover:bg-sky-100" onClick={closeWindow}><X size={22}/></button>
     </header>
@@ -408,5 +409,5 @@ export default function WeyakChat() {
       <div className="mt-2 flex flex-wrap gap-3 text-xs text-[#16476a]"><a href="https://providers.bietalreef.ae/" className="underline">{t.app}</a><Link href={siteLanguage==='en'?'/en/contact':'/contact'} className="underline">{t.contact ?? (locale==='ar'?'تواصل معنا':'Contact us')}</Link></div>
     </footer>
   </section>;
-  return full ? (portal ? createPortal(panel,portal) : null) : <>{hint&&!open&&<aside data-weyaak-suggestion className="fixed bottom-24 right-5 z-40 max-w-[min(18rem,calc(100vw_-_2rem))] rounded-xl border border-sky-200 bg-white p-3 shadow-lg" lang={locale} dir={['ar','ur'].includes(locale)?'rtl':'ltr'}><button type="button" onClick={()=>{setHint(false);setOpen(true)}} className="text-start font-bold text-[#16476a]">{t.hint ?? (locale==='ar'?'تبا نساعدك تختار الخدمة المناسبة؟':'Need help choosing the right service?')}</button><button type="button" onClick={()=>setHint(false)} aria-label={t.dismiss ?? (locale==='ar'?'إخفاء التلميح':'Dismiss suggestion')} className="ms-2 rounded-lg p-2">×</button></aside>}{!open&&<button ref={launcher} type="button" aria-label={t.open} title={t.open} onClick={()=>{setOpen(true)}} className="wy-launch fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#17628b] text-white shadow-lg ring-2 ring-white"><img src="/images/weyaak-logo.svg" width="38" height="38" alt="" className="rounded-full bg-white"/></button>}{panel}</>;
+  return full ? (portal ? createPortal(panel,portal) : null) : <>{hint&&!open&&<aside data-weyaak-suggestion className="fixed bottom-24 right-5 z-40 max-w-[min(18rem,calc(100vw_-_2rem))] rounded-xl border border-sky-200 bg-white p-3 shadow-lg" lang={locale} dir={['ar','ur'].includes(locale)?'rtl':'ltr'}><button type="button" onClick={()=>{setHint(false);setOpen(true)}} className="text-start font-bold text-[#16476a]">{t.hint ?? (locale==='ar'?'تبا نساعدك تختار الخدمة المناسبة؟':'Need help choosing the right service?')}</button><button type="button" onClick={()=>setHint(false)} aria-label={t.dismiss ?? (locale==='ar'?'إخفاء التلميح':'Dismiss suggestion')} className="ms-2 rounded-lg p-2">×</button></aside>}{!open&&<button ref={launcher} type="button" aria-label={t.open} title={t.title+' — '+homeLine} onClick={()=>{setOpen(true)}} className="wy-launch fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-lg"><img src="/images/weyaak-home.jpg" width="56" height="56" alt=""/></button>}{panel}</>;
 }

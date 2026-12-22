@@ -46,7 +46,7 @@ const copy = {
     identity: 'نشاط واحد. هوية واحدة.', identityText: 'اسم نشاطك وصورك وخدماتك من حسابك الرسمي. يتغير أسلوب العرض حسب القناة، وتبقى الهوية مرتبطة بالأصل نفسه.',
     appTitle: 'التطبيق', appText: 'أنشئ بياناتك وعناصرك، وأدر أدواتك حسب اشتراكك.', marketTitle: 'السوق', marketText: 'تجربة لاكتشاف المنتجات والخدمات والعروض المعتمدة للقناة.', platformTitle: 'المنصة', platformText: 'حضور تفصيلي يربط نشاطك بتخصصك ومناطق خدمتك.',
     work: 'لصاحب النشاط', workTitle: 'ابنِ حضورك من حسابك.', workText: 'استكمل بياناتك، وفعّل أدوات باقتك، ثم أنشئ خدماتك ومنتجاتك وعروضك من التطبيق. ظهورها في السوق والمنصة يتبع صلاحية ومراجعة كل قناة.',
-    openApp: 'افتح تطبيق الأعمال', editions: 'إصدارات التطبيق', weyaak: 'وياك، معك في الخطوة التالية.', weyaakText: 'ابحث عن مختص أو استكشف خدمات منطقتك. ولتجهيز طلب رسمي، كمّل في التطبيق.', ask: 'ابدأ مع وياك',
+    openApp: 'افتح تطبيق الأعمال', editions: 'إصدارات التطبيق', weyaak: 'وياك، بيتك التقني الآمن', weyaakText: 'ابحث عن مختص أو استكشف خدمات منطقتك. ولتجهيز طلب رسمي، كمّل في التطبيق.', ask: 'ابدأ مع وياك',
     projectImage: 'عمارة إماراتية معاصرة — صورة تعريفية للمنصة وليست إعلان عقار', imageCaption: 'من الفكرة إلى المساحة التي تناسبك',
     locations: ['العين', 'أبوظبي', 'دبي'],
     gateways: ['دليل الإمارات', 'استعرض الشركات', 'الخدمات والعروض', 'سوق بيت الريف'],
@@ -62,7 +62,7 @@ const copy = {
     identity: 'One business. One identity.', identityText: 'Your business name, images and services start from your official account. Each channel presents that same identity in its own context.',
     appTitle: 'App', appText: 'Create your information and items. Manage tools according to your subscription.', marketTitle: 'Marketplace', marketText: 'Discover products, services and offers approved for this channel.', platformTitle: 'Platform', platformText: 'A detailed presence connecting your business with specialties and service areas.',
     work: 'FOR BUSINESS OWNERS', workTitle: 'Build your presence from your account.', workText: 'Complete your information, activate your plan tools and create services, products and offers in the app. Marketplace and platform visibility follows each channel’s permissions and review.',
-    openApp: 'Open the business app', editions: 'App editions', weyaak: 'Weyaak, for your next step.', weyaakText: 'Find a specialist or explore local services. Continue in the app for a formal request.', ask: 'Start with Weyaak',
+    openApp: 'Open the business app', editions: 'App editions', weyaak: 'Weyaak, your secure digital home', weyaakText: 'Find a specialist or explore local services. Continue in the app for a formal request.', ask: 'Start with Weyaak',
     projectImage: 'Contemporary UAE architecture — platform illustration, not a property listing', imageCaption: 'From your idea to a space that fits',
     locations: ['Al Ain', 'Abu Dhabi', 'Dubai'],
     gateways: ['UAE Directory', 'Explore businesses', 'Services & Offers', 'Biet Al Reef Market'],
@@ -141,7 +141,7 @@ export default function ProjectDiscovery({ locale = 'ar' }) {
     </section>
 
     <nav className="wy-tiles br-shortcuts" aria-label={en?'Platform sections':'أقسام المنصة'}>
-      {gateways.map(([url,Icon,label])=><Link key={label} href={url}><Icon aria-hidden="true"/><span>{label}</span></Link>)}
+      {gateways.map(([url,Icon,label])=><Link key={label} href={url}>{url===askHref?<Image unoptimized src="/images/weyaak-home.jpg" alt="" width={32} height={32}/>:<Icon aria-hidden="true"/>}<span>{label}</span></Link>)}
     </nav>
 
     <HomeSectorShowcase locale={en ? 'en' : 'ar'} />
@@ -152,7 +152,7 @@ export default function ProjectDiscovery({ locale = 'ar' }) {
 
     <section className={`${styles.section} ${styles.places}`} aria-labelledby="places-title"><div><span className={styles.eyebrow}>{en ? 'NEAR YOUR PROJECT' : 'أقرب لمشروعك'}</span><h2 id="places-title">{t.places}</h2><p>{t.placesText}</p></div><label className="block"><span className="sr-only">{t.city}</span><select className="my-2 rounded-xl border border-slate-300 bg-white p-3" value={location} onChange={e=>{discoveryState.location=e.target.value;setLocation(e.target.value)}}><option value="">{t.city}</option>{["al-ain","abu-dhabi","dubai"].map((slug,i)=><option key={slug} value={slug}>{t.locations[i]}</option>)}</select></label><div className={styles.locationLinks}>{locations.map((href,i)=><Link key={href} href={`${prefix}${href}`}><MapPin aria-hidden="true"/>{t.locations[i]}<Arrow aria-hidden="true"/></Link>)}</div></section>
 
-    <section className={`${styles.section} ${styles.weyaak}`} aria-labelledby="home-weyaak-title"><div className={styles.weyaakMark}><Image src="/icons/logo-512.webp" alt="" width={62} height={62}/></div><div><span className={styles.eyebrow}>{en?'WEYAAK':'وياك'}</span><h2 id="home-weyaak-title">{t.weyaak}</h2><p>{t.weyaakText}</p></div><Link className={styles.primary} href={askHref}>{t.ask}<Arrow aria-hidden="true"/></Link></section>
+    <section className={`${styles.section} ${styles.weyaak}`} aria-labelledby="home-weyaak-title"><div className={styles.weyaakMark}><Image unoptimized src="/images/weyaak-home.jpg" alt="" width={62} height={62}/></div><div><span className={styles.eyebrow}>{en?'WEYAAK':'وياك'}</span><h2 id="home-weyaak-title">{t.weyaak}</h2><p>{t.weyaakText}</p></div><Link className={styles.primary} href={askHref}>{t.ask}<Arrow aria-hidden="true"/></Link></section>
     <ActivityDemo en={en} compact/>
 
     <section className={styles.section} aria-labelledby="identity-title"><div className={styles.sectionHead}><div><span className={styles.eyebrow}>{en?'CONNECTED CHANNELS':'قنوات مترابطة'}</span><h2 id="identity-title">{t.identity}</h2><p>{t.identityText}</p></div></div><div className={styles.channelGrid}>{[[Smartphone,t.appTitle,t.appText,`${prefix}/web-app`],[ShoppingBag,t.marketTitle,t.marketText,MARKET_URL],[Globe2,t.platformTitle,t.platformText,`${prefix}/how-it-works`]].map(([Icon,title,text,href])=><Link key={title} href={href} className={styles.channel}><Icon aria-hidden="true"/><h3>{title}</h3><p>{text}</p><Arrow aria-hidden="true"/></Link>)}</div></section>

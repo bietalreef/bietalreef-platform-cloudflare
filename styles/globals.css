@@ -396,3 +396,8 @@ html:has(.wy-screen),body:has(.wy-screen){overflow:hidden;overscroll-behavior:no
  .wy-launch{width:46px;height:46px}
  .wy-launch img{width:32px;height:32px}
 }
+
+body.locale-en .wy-panel[dir=rtl] :is(h2,p,span,a,button,textarea,select),body.locale-en [data-weyaak-suggestion][dir=rtl] button{direction:rtl!important}
+.wy-panel[dir] :is(textarea,select){text-align:start!important}
+.wy-panel[data-view=full] > footer form{max-width:760px;margin:auto}
+.wy-panel[data-view=full] > [aria-live]{padding-inline:max(12px,calc((100% - 760px)/2))}

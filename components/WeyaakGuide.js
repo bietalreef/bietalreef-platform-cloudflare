@@ -82,7 +82,7 @@ function Calculator({en,path}){
   <p>{en?'Monthly charges':'دفعات شهرية'} · {amount(monthly)}</p><p>{en?'Annual charges':'دفعات سنوية'} · {amount(annual)}</p>
   <span>{en?'Estimated cost for 12 months':'التكلفة التقديرية لـ12 شهرًا'}</span><h3>{amount(total)}</h3>
   <small>{en?'Estimate only. Support confirms terms and eligibility before activation.':'تقدير مبدئي. تؤكد خدمة العملاء السعر والاستحقاقات قبل التفعيل.'}</small>
-  <a className={css.primary} href={'https://wa.me/971564456337?text='+encodeURIComponent(en?'Please check Weyaak activation for '+plan.name+' ('+(yearly?'annual':'monthly')+'), extra employees: '+count+(count?(annualStaff?' annually':' monthly'):''):'أرغب في التحقق من تفعيل وكيل وياك ضمن '+plan.name+' باشتراك '+(yearly?'سنوي':'شهري')+' وعدد الموظفين الإضافيين '+count+(count?(annualStaff?' بدفع سنوي':' بدفع شهري'):''))}>{en?'Request activation via WhatsApp':'اطلب التفعيل عبر واتساب'}</a>
+  <Link className={css.primary} href={{pathname:path+'/contact',query:{plan:plan.code,cycle:yearly?'year':'month',extra:count,staff:annualStaff?'year':'month'}}}>{en?'Request activation':'اطلب التفعيل'}</Link>
   </div></div><Link href={path+'/pricing'}>{en?'Compare all plans':'قارن كل الباقات'}</Link>
  </section>
 }
@@ -101,7 +101,7 @@ export default function WeyaakGuide({en=false}){
  [text('لماذا أربط حساب العمل؟','Why connect a work account?'),text('لإدارة البريد والملفات والمواعيد المصرّح بها في مكتب العمل. أبقِ بريدك الشخصي خارج الربط.','For approved work email, files and calendar access. Leave personal email disconnected.')],
  [text('مين يرد على عملائي؟','Who replies to customers?'),text('موظف المبيعات المعيّن على ملف نشاطك يستخدم المعلومات المنشورة. خدمة العملاء تؤكد إتاحة واتساب وربط رقم النشاط قبل التشغيل.','Your sales employee uses published business information. Support verifies WhatsApp eligibility and connection first.')],
  [text('هل يرسل العرض تلقائيًا؟','Are quotes sent automatically?'),text('يُعرض عليك المستلم ومحتوى الرسالة قبل أي إرسال حساس. يمكنك الموافقة أو طلب تعديل.','Review the recipient and draft before a sensitive action. Approve or ask for changes.')],
- [text('ماذا يحدث عند طلب التفعيل؟','What happens after I request activation?'),text('يفتح واتساب برسالة يمكنك تعديلها. أنت ترسلها، والفريق يراجع الأهلية والسعر. لا يتم خصم أو تشغيل من هذه الصفحة.','WhatsApp opens an editable draft. You send it and support checks eligibility and price. No charge or activation occurs here.')]
+ [text('ماذا يحدث عند طلب التفعيل؟','What happens after I request activation?'),text('اختر واتساب من صفحة تواصل معنا لفتح رسالة يمكنك تعديلها. أنت ترسلها، والفريق يراجع الأهلية والسعر. لا يتم خصم أو تشغيل من هذه الصفحة.','Choose WhatsApp on the contact page to open an editable draft. You send it and support checks eligibility and price. No charge or activation occurs here.')]
  ];
  return <main className={css.page} dir={en?'ltr':'rtl'}>
   <header className={css.hero}>

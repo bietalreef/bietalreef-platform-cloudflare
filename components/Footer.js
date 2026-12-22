@@ -64,7 +64,7 @@ const copy = {
 
 function SocialLink({ href, label, brand }) {
   return <a href={href} aria-label={label} title={label} target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#E8E4DC] bg-white transition hover:-translate-y-0.5 hover:border-[#C7A45B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A45B]">
-    <img src={`https://cdn.simpleicons.org/${brand}`} width="22" height="22" loading="lazy" decoding="async" alt="" aria-hidden="true" className="h-[22px] w-[22px] object-contain" />
+    {label==='LinkedIn'?<span aria-hidden="true" style={{background:'#0A66C2',color:'#fff',font:'bold 19px/22px Arial',width:22,textAlign:'center',borderRadius:4}}>in</span>:<img src={`https://cdn.simpleicons.org/${brand}`} width="22" height="22" loading="lazy" decoding="async" alt="" aria-hidden="true" className="h-[22px] w-[22px] object-contain" />}
   </a>;
 }
 
@@ -165,7 +165,7 @@ export default function Footer({ locale = 'ar', contextualFooter = null, hideEmi
                 <Image src="/icons/logo-512.webp" alt={language === 'en' ? 'Biet Al Reef' : 'بيت الريف'} width={110} height={110} className={`mx-auto h-24 w-24 object-contain ${language === 'en' ? 'md:ml-0' : 'md:mr-0'}`} />
               </Link>
               <p className={`mx-auto mt-4 max-w-xs text-sm font-medium leading-7 text-gray-600 ${language === 'en' ? 'md:ml-0' : 'md:mr-0'}`}>{t.description}</p>
-              <div className={`mt-5 flex flex-wrap items-center justify-center gap-3 ${desktopSocial}`} dir="ltr">{socialLinks.map((item) => <SocialLink key={item.label} {...item} />)}</div>
+              <div className={`mt-5 flex flex-nowrap items-center justify-center gap-1 sm:gap-3 ${desktopSocial}`} dir="ltr">{socialLinks.map((item) => <SocialLink key={item.label} {...item} />)}</div>
             </div>
             <div className="lg:contents">
               {t.sections.map((section) => <FooterSection key={section.id} section={section} textAlign={textAlign} />)}

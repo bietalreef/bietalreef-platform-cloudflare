@@ -1,3 +1,5 @@
+import { useRouter } from 'next/router';
+import { publicPlans } from '../lib/publicPlans';
 import Head from 'next/head';
 import Link from 'next/link';
 import Navbar from '../components/Navbar';
@@ -30,6 +32,11 @@ const channels = [
 ];
 
 export default function ContactPage() {
+  const {query} = useRouter();
+  const plan=publicPlans(false).slice(1).find(p=>p.code===query.plan);
+  const extra=/^\d{1,6}$/.test(String(query.extra))?Number(query.extra):0;
+  const annual=plan?.annual && query.cycle==='year';
+  const draft=plan ? 'أرغب في التحقق من تفعيل وكيل وياك ضمن '+plan.name+' باشتراك '+(annual?'سنوي':'شهري')+' وعدد الموظفين الإضافيين '+extra+(extra?(query.staff==='year'?' بدفع سنوي':' بدفع شهري'):'') : '';
   const description = 'تواصل مع فريق منصة بيت الريف عبر واتساب أو الهاتف أو البريد الإلكتروني للاستفسارات والطلبات والدعم القانوني والخصوصية داخل دولة الإمارات.';
 
   return (
@@ -72,12 +79,12 @@ export default function ContactPage() {
 
           <section className="mx-auto max-w-6xl px-4 py-12 md:py-16">
             <div className="grid gap-5 md:grid-cols-3">
-              {channels.map((channel) => {
+              {draft && <p className="col-span-full rounded-xl bg-sky-50 p-4">{draft}</p>}{channels.map((channel) => {
                 const Icon = channel.icon;
                 return (
                   <a
                     key={channel.title}
-                    href={channel.href}
+                    href={channel.external && draft ? channel.href+'?text='+encodeURIComponent(draft) : channel.href}
                     target={channel.external ? '_blank' : undefined}
                     rel={channel.external ? 'noopener noreferrer' : undefined}
                     className="group rounded-[2rem] border border-white/85 bg-white/78 p-6 shadow-[0_16px_42px_rgba(56,42,12,0.08),inset_0_1px_0_rgba(255,255,255,1)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_22px_52px_rgba(56,42,12,0.13)]"

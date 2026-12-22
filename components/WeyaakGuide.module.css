@@ -31,3 +31,8 @@
 .block summary{font-weight:700}
 .page :focus-visible,.demo :focus-visible{outline:3px solid #1376b9;outline-offset:3px}
 @media(max-width:760px){.demo,.calc{grid-template-columns:minmax(0,1fr)}.options button,.nav a{padding:9px 11px}.step{padding:10px;gap:10px}.lead .options{margin-bottom:0}.page,.demo{margin-block:12px}.hero a{display:block}.page a.primary,.demo a.primary{margin-inline-end:0}.block>a:last-child{display:block}}
+
+.options,.nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scroll-snap-type:x proximity;padding:4px}
+.options>*,.nav>*{flex:none;scroll-snap-align:start}
+.grid:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:680px){.grid:has(>:nth-child(3):last-child){grid-template-columns:1fr}.steps:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}

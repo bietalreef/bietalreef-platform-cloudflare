@@ -25,7 +25,7 @@
     "formidable": "^3.5.4",
     "framer-motion": "^12.23.25",
     "lucide-react": "^0.556.0",
-    "next": "15.5.27",
+    "next": "15.5.31",
     "openai": "^4.28.0",
     "react": "18.2.0",
     "react-dom": "18.2.0",
@@ -38,10 +38,16 @@
     "postcss": "^8.4.0",
     "tailwindcss": "^3.4.0",
     "typescript": "5.9.3",
-    "@opennextjs/cloudflare": "1.20.11",
-    "wrangler": "4.149.0"
+    "@opennextjs/cloudflare": "1.21.2",
+    "wrangler": "4.160.1"
   },
   "engines": {
     "node": ">=20.9.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
   }
 }

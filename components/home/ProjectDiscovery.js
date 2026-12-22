@@ -28,7 +28,7 @@ const serviceImages = {
   'aluminium-glass': visualData['aluminium-glass'].items[2],
   'marble-ceramic': visualData['building-materials'].items[4],
   'smart-systems': visualData['general-maintenance'].items[7],
-  'landscaping': visualData['general-contracting'].items[3],
+  'landscaping': visualData['general-contracting'].items[4],
   'cleaning-services': visualData['cleaning-services'].items[0],
   'equipment-rental': { mobile: UAE_SECTOR_ASSETS['equipment-rental'].small },
   'transport-logistics': visualData['building-materials'].items[7],
@@ -86,6 +86,7 @@ function ResponsivePhoto({ photo, locale, priority = false }) {
 function HeroGallery({ locale }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  useEffect(() => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true); }, []);
   useEffect(() => {
     if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => setActive(i => (i + 1) % heroSlides.length), 5500);
@@ -103,6 +104,8 @@ function HeroGallery({ locale }) {
   </div>;
 }
 
+// In-memory navigation state; no storage of search terms or personal information.
+let discoveryState = {query:'',showAll:false,location:''};
 export default function ProjectDiscovery({ locale = 'ar' }) {
   const en = locale === 'en';
   const t = copy[en ? 'en' : 'ar'];
@@ -110,11 +113,14 @@ export default function ProjectDiscovery({ locale = 'ar' }) {
   const Arrow = en ? ArrowRight : ArrowLeft;
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
+  const [location,setLocation] = useState('');
+  useEffect(()=>{setQuery(discoveryState.query);setShowAll(discoveryState.showAll);setLocation(discoveryState.location)},[]);
   const term = query.trim().toLocaleLowerCase();
   const available = SERVICE_CATEGORIES.filter(item => !term || `${item.nameAr} ${item.nameEn}`.toLocaleLowerCase().includes(term));
   const visible = term || showAll ? available : available.slice(0, 6);
+  const askHref={pathname:prefix+'/weyaak',query:{...(available.length===1?{category:available[0].slug}:{}),...(location?{city:location}:{})}};
   const gateways = [
-    [prefix+'/weyaak',Sparkles,en?'Weyaak':'وياك'],
+    [askHref,Sparkles,en?'Weyaak':'وياك'],
     [prefix+'/uae',MapPin,t.gateways[0]],
     [prefix+'/providers',Building2,t.gateways[1]],
     [prefix+'/services',Wrench,t.gateways[2]],
@@ -129,23 +135,23 @@ export default function ProjectDiscovery({ locale = 'ar' }) {
       <div className={styles.introText}>
         <h1 id="project-home-title">{en ? 'Biet Al Reef' : 'منصة بيت الريف'}</h1>
         <p>{en ? 'Building a villa or updating a room? Explore services and specialists across the UAE.' : 'تبني فيلا أو تجدّد مجلسك؟ اكتشف الخدمات والمختصين في منطقتك.'}</p>
-        <div className={styles.actions}><Link className={styles.primary} href={`${prefix}/weyaak`}><Sparkles aria-hidden="true" />{t.ask}</Link><ScrollToSection className={styles.secondary} target="service-discovery"><Search aria-hidden="true" />{t.service}</ScrollToSection><Link className={styles.secondary} href={`${prefix}/uae`}><MapPin aria-hidden="true" />{t.city}</Link></div>
+        <div className={styles.actions}><Link className={styles.primary} href={askHref}><Sparkles aria-hidden="true" />{t.ask}</Link><ScrollToSection className={styles.secondary} target="service-discovery"><Search aria-hidden="true" />{t.service}</ScrollToSection><Link className={styles.secondary} href={`${prefix}/uae`}><MapPin aria-hidden="true" />{t.city}</Link></div>
       </div>
     </section>
 
     <nav className="wy-tiles br-shortcuts" aria-label={en?'Platform sections':'أقسام المنصة'}>
-      {gateways.map(([url,Icon,label])=><Link key={url} href={url}><Icon aria-hidden="true"/><span>{label}</span></Link>)}
+      {gateways.map(([url,Icon,label])=><Link key={label} href={url}><Icon aria-hidden="true"/><span>{label}</span></Link>)}
     </nav>
 
     <HomeSectorShowcase locale={en ? 'en' : 'ar'} />
 
-    <section id="service-discovery" className={`${styles.section} ${styles.serviceSection}`} aria-labelledby="service-title"><div className={styles.sectionHead}><div><span className={styles.eyebrow}>{en ? 'START WITH YOUR NEED' : 'ابدأ من احتياجك'}</span><h2 id="service-title">{t.services}</h2></div><Link href={`${prefix}/services`} className={styles.textLink}>{t.all}<Arrow aria-hidden="true"/></Link></div><label className={styles.categorySearch}><Search aria-hidden="true"/><span className="sr-only">{t.searchLabel}</span><input value={query} onChange={event=>setQuery(event.target.value)} placeholder={t.searchPlaceholder} type="search" maxLength={100}/></label><div className={styles.serviceGrid}>{visible.map(item => <Link key={item.slug} href={`${prefix}${en ? '/categories/' : '/services/'}${item.slug}`} className={styles.service}><span className={styles.servicePhoto} aria-hidden="true"><img src={serviceImages[item.slug]?.mobile || serviceImages[item.slug]?.desktop || '/images/gateway/services-offers-gateway.webp'} alt="" width="160" height="100" loading="lazy" decoding="async"/></span><b>{en?item.nameEn:item.nameAr}</b><Arrow aria-hidden="true"/></Link>)}</div>{!visible.length&&<p role="status" className={styles.empty}>{t.noMatch}</p>}{!term&&available.length>6&&<button type="button" aria-expanded={showAll} className={styles.showAll} onClick={()=>setShowAll(!showAll)}>{showAll?(en?'Show fewer':'عرض أقل'):t.all}<ChevronDown aria-hidden="true"/></button>}</section>
+    <section id="service-discovery" className={`${styles.section} ${styles.serviceSection}`} aria-labelledby="service-title"><div className={styles.sectionHead}><div><span className={styles.eyebrow}>{en ? 'START WITH YOUR NEED' : 'ابدأ من احتياجك'}</span><h2 id="service-title">{t.services}</h2></div><Link href={`${prefix}/services`} className={styles.textLink}>{t.all}<Arrow aria-hidden="true"/></Link></div><label className={styles.categorySearch}><Search aria-hidden="true"/><span className="sr-only">{t.searchLabel}</span><input value={query} onChange={event=>{discoveryState.query=event.target.value;setQuery(event.target.value)}} placeholder={t.searchPlaceholder} type="search" maxLength={100}/></label><div className={styles.serviceGrid}>{visible.map(item => <Link key={item.slug} href={`${prefix}${en ? '/categories/' : '/services/'}${item.slug}`} className={styles.service}><span className={styles.servicePhoto} aria-hidden="true"><img src={serviceImages[item.slug]?.mobile || serviceImages[item.slug]?.desktop || '/images/gateway/services-offers-gateway.webp'} alt="" width="160" height="100" loading="lazy" decoding="async"/></span><b>{en?item.nameEn:item.nameAr}</b><Arrow aria-hidden="true"/></Link>)}</div>{!visible.length&&<p role="status" className={styles.empty}>{t.noMatch}</p>}{!term&&available.length>6&&<button type="button" aria-expanded={showAll} className={styles.showAll} onClick={()=>{discoveryState.showAll=!showAll;setShowAll(!showAll)}}>{showAll?(en?'Show fewer':'عرض أقل'):t.all}<ChevronDown aria-hidden="true"/></button>}</section>
 
     <DirectoryKnowledge locale={en ? 'en' : 'ar'} variant="home" />
 
-    <section className={`${styles.section} ${styles.places}`} aria-labelledby="places-title"><div><span className={styles.eyebrow}>{en ? 'NEAR YOUR PROJECT' : 'أقرب لمشروعك'}</span><h2 id="places-title">{t.places}</h2><p>{t.placesText}</p></div><div className={styles.locationLinks}>{locations.map((href,i)=><Link key={href} href={`${prefix}${href}`}><MapPin aria-hidden="true"/>{t.locations[i]}<Arrow aria-hidden="true"/></Link>)}</div></section>
+    <section className={`${styles.section} ${styles.places}`} aria-labelledby="places-title"><div><span className={styles.eyebrow}>{en ? 'NEAR YOUR PROJECT' : 'أقرب لمشروعك'}</span><h2 id="places-title">{t.places}</h2><p>{t.placesText}</p></div><label className="block"><span className="sr-only">{t.city}</span><select className="my-2 rounded-xl border border-slate-300 bg-white p-3" value={location} onChange={e=>{discoveryState.location=e.target.value;setLocation(e.target.value)}}><option value="">{t.city}</option>{["al-ain","abu-dhabi","dubai"].map((slug,i)=><option key={slug} value={slug}>{t.locations[i]}</option>)}</select></label><div className={styles.locationLinks}>{locations.map((href,i)=><Link key={href} href={`${prefix}${href}`}><MapPin aria-hidden="true"/>{t.locations[i]}<Arrow aria-hidden="true"/></Link>)}</div></section>
 
-    <section className={`${styles.section} ${styles.weyaak}`} aria-labelledby="home-weyaak-title"><div className={styles.weyaakMark}><Image src="/icons/logo-512.webp" alt="" width={62} height={62}/></div><div><span className={styles.eyebrow}>{en?'WEYAAK':'وياك'}</span><h2 id="home-weyaak-title">{t.weyaak}</h2><p>{t.weyaakText}</p></div><Link className={styles.primary} href={`${prefix}/weyaak`}>{t.ask}<Arrow aria-hidden="true"/></Link></section>
+    <section className={`${styles.section} ${styles.weyaak}`} aria-labelledby="home-weyaak-title"><div className={styles.weyaakMark}><Image src="/icons/logo-512.webp" alt="" width={62} height={62}/></div><div><span className={styles.eyebrow}>{en?'WEYAAK':'وياك'}</span><h2 id="home-weyaak-title">{t.weyaak}</h2><p>{t.weyaakText}</p></div><Link className={styles.primary} href={askHref}>{t.ask}<Arrow aria-hidden="true"/></Link></section>
 
     <section className={styles.section} aria-labelledby="identity-title"><div className={styles.sectionHead}><div><span className={styles.eyebrow}>{en?'CONNECTED CHANNELS':'قنوات مترابطة'}</span><h2 id="identity-title">{t.identity}</h2><p>{t.identityText}</p></div></div><div className={styles.channelGrid}>{[[Smartphone,t.appTitle,t.appText,`${prefix}/web-app`],[ShoppingBag,t.marketTitle,t.marketText,MARKET_URL],[Globe2,t.platformTitle,t.platformText,`${prefix}/how-it-works`]].map(([Icon,title,text,href])=><Link key={title} href={href} className={styles.channel}><Icon aria-hidden="true"/><h3>{title}</h3><p>{text}</p><Arrow aria-hidden="true"/></Link>)}</div></section>
 

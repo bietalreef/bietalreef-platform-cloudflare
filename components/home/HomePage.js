@@ -33,7 +33,7 @@ export default function HomePage({ locale = 'ar' }) {
     let shown = false;
     let timer;
     const blocked = () => document.hidden || document.querySelector(
-      'dialog[open], [role="dialog"], section[aria-label="وياك"], section[aria-label="Weyaak"], input:focus, textarea:focus, select:focus, [contenteditable="true"]:focus'
+      '[data-weyaak-suggestion], dialog[open], [role="dialog"], section[aria-label="وياك"], section[aria-label="Weyaak"], input:focus, textarea:focus, select:focus, [contenteditable="true"]:focus'
     );
     const schedule = () => {
       clearTimeout(timer);
@@ -95,10 +95,10 @@ export default function HomePage({ locale = 'ar' }) {
           className="fixed left-3 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 w-[min(24rem,calc(100vw_-_6rem))] max-h-[45dvh] overflow-y-auto rounded-2xl border border-sky-200 bg-white p-4 text-start shadow-lg motion-safe:animate-[workspaceUp_300ms_ease-out]">
           <style>{'@keyframes workspaceUp{from{opacity:0;transform:translateY(1rem)}to{opacity:1;transform:translateY(0)}}'}</style>
           <div className="flex items-start justify-between gap-2">
-            <h2 id="workspace-offer-title" className="text-base font-bold leading-6 text-sky-900">{isEnglish ? 'Save 10% on your first year of Google Workspace' : 'وفّر 10% على أول سنة من Google Workspace'}</h2>
+            <h2 id="workspace-offer-title" className="text-base font-bold leading-6 text-sky-900">{isEnglish ? 'Google Workspace for your business' : 'Google Workspace لنشاطك التجاري'}</h2>
             <button type="button" onClick={() => setDismissed(true)} aria-label={isEnglish ? 'Close offer' : 'إغلاق العرض'} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sky-50 text-xl">×</button>
           </div>
-          <p className="my-1 text-sm leading-6 text-slate-700">{isEnglish ? 'For eligible new subscriptions with an individual promo code. Excludes Google Cloud.' : 'للاشتراكات الجديدة المؤهلة برمز ترويجي فردي. لا يشمل Google Cloud.'}</p>
+          <p className="my-1 text-sm leading-6 text-slate-700">{isEnglish ? 'Explore eligibility and the current terms before subscribing.' : 'راجع الأهلية والشروط الحالية قبل الاشتراك.'}</p>
           <a href={isEnglish ? '/en/google-workspace-biet-alreef' : '/google-workspace-biet-alreef'} className="inline-flex min-h-11 items-center font-bold text-sky-800 underline underline-offset-4">{isEnglish ? 'Check eligibility and offer details' : 'شوف الشروط وتفاصيل العرض'}</a>
         </aside>}
         <ProjectDiscovery locale={language} />

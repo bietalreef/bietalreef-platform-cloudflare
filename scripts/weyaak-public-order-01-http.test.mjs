@@ -34,3 +34,9 @@ for (const headers of [{}, {Authorization:'Bearer synthetic-invalid-token'}]) {
     assert.equal((await response.json()).code,'QUOTE_APP_ONLY');
   });
 }
+test('both languages return local answers, never claim model use', async()=>{
+ for(const [locale,message] of [['ar','8 × 15'],['en','8 × 15']]){
+  const response=await fetchLocal('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,locale})});
+  assert.equal(response.status,200);const result=await response.json();assert.equal(result.model,null);assert.match(result.reply,/120/);assert.equal(result.intake,null);assert.ok(result.choices.length>=2);
+ }
+});

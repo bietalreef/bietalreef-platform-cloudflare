@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const ts = require('typescript');
-const { CITY, CATEGORY, SERVICE_INTENTS } = require('../data/localServices');
+const { CITY, AREAS, CATEGORY, SERVICE_INTENTS } = require('../data/localServices');
 const { pageModel, localPath, localSitemap, cityServiceGate, localSearchDimensions } = require('../lib/localServices');
 const provider = { id:'471b909d-3481-4df2-a82e-739e786511d3',slug:'alrehab-home-clean', name:{ar:'الرحاب',en:'Alrehab'},published:true,verified:true,visibility:{directory:true},coverage:[{emirate:CITY.emirate,city:CITY.slug,areas:['al-jimi'],approved:true}],services:SERVICE_INTENTS.slice(0,2).map((item,i)=>({id:'real-card-'+i,entityId:'real-taxonomy-'+i,providerServiceId:'real-row-'+i,sourceSlug:item.sourceSlugs[0],slug:item.slug,category:CATEGORY.slug,published:true,provenance:'platform_content_cards',title:item.name,summary:{ar:'وصف منشور',en:'Published description'}}))};
 test('city service AR/EN: truth gate, unique metadata, entity schema and breadcrumbs',()=>{
@@ -28,7 +28,11 @@ test('mandatory service gates cannot be bypassed by templates, scores, approval 
  for(const change of [{verified:false},{published:false},{coverage:[]}])assert.equal(pageModel({category:CATEGORY.slug,service:'sofa-cleaning',providers:[{...provider,...change}]}),null);
 });
 test('sitemap and dimensions include eligible city services; area service remains noindex',()=>{
- const urls=localSitemap([provider]).map(x=>x.loc);assert.equal(urls.length,44);assert.ok(urls.some(x=>x.endsWith('/sofa-cleaning')));assert.ok(urls.some(x=>x.endsWith('/al-jimi')));assert.ok(!urls.some(x=>x.includes('/al-jimi/cleaning-services')));
+ const urls=localSitemap([provider]).map(x=>x.loc);
+ const expected = ['', ...provider.services.map(s=>'/'+CATEGORY.slug+'/'+s.slug),
+   ...AREAS.flatMap(area=>['/'+area.slug,'/'+area.slug+'/'+CATEGORY.slug])];
+ const base = 'https://bietalreef.ae';
+ assert.deepEqual(urls.sort(),expected.flatMap(path=>['','/en'].map(prefix=>base+prefix+'/uae/abu-dhabi/al-ain'+path)).sort());
  assert.equal(pageModel({area:'al-jimi',category:CATEGORY.slug,service:'sofa-cleaning',providers:[provider]}).indexable,false);
  assert.deepEqual(localSearchDimensions('/en/uae/abu-dhabi/al-ain/cleaning-services/sofa-cleaning'),{locale:'en',emirate:'abu-dhabi',city:'al-ain',area:'',category:CATEGORY.slug,service:'sofa-cleaning'});
 });
@@ -55,7 +59,17 @@ async function edgeHarness(admin=false,stale=false){
 test('existing Edge integration rejects nonadmins before any Google/registry access',async()=>{const h=await edgeHarness();for(const action of ['search_analytics','sync_local_seo_registry','refresh_local_seo_performance','inspect_local_seo','review_local_seo','local_seo_report'])assert.equal((await h.request({action})).status,403);assert.ok(h.calls.every(x=>x.url.includes('verify_platform_admin')));});
 test('existing Edge integration reads Google metrics and syncs metadata without exposing tokens',async()=>{const h=await edgeHarness(true);let response=await h.request({action:'search_analytics',startDate:'2026-09-01',endDate:'2026-09-30'});assert.equal(response.status,200);let body=await response.json();assert.equal(body.rows[0].clicks,3);assert.ok(!JSON.stringify(body).includes('fixture-google-token'));assert.ok(!JSON.stringify(body).includes('fixture-server-only'));response=await h.request({action:'sync_local_seo_registry'});assert.equal(response.status,200);assert.equal((await response.json()).auto_publish,false);assert.equal((await h.request({action:'search_analytics',startDate:'2026-02-30',endDate:'2026-09-30'})).status,400);assert.equal((await h.request({action:'review_local_seo',url:'https://evil.test',approved:true})).status,400);});
 test('lastmod tracks actual source edits, never the request clock',()=>{
- const changed={...provider,services:provider.services.map(item=>({...item,updatedAt:'2026-10-07T08:00:00Z'}))};const model=pageModel({category:CATEGORY.slug,service:'sofa-cleaning',providers:[changed]});assert.equal(model.lastModified,'2026-10-07');assert.ok(localSitemap([changed]).filter(row=>row.loc.includes('/cleaning-services')).every(row=>row.lastmod==='2026-10-07'));assert.ok(localSitemap([changed]).filter(row=>row.loc.endsWith('/al-hili')).every(row=>row.lastmod==='2026-11-09'));
+ const changed={...provider,services:provider.services.map(item=>({...item,updatedAt:'2026-10-07T08:00:00Z'}))};const model=pageModel({category:CATEGORY.slug,service:'sofa-cleaning',providers:[changed]});assert.equal(model.lastModified,'2026-10-07');
+ const rows = localSitemap([changed]);
+ const before = new Map(localSitemap([provider]).map(row=>[row.loc,row.lastmod]));
+ assert.equal(rows.length,before.size);
+ for(const row of rows){
+   assert.ok(before.has(row.loc));
+   const {area,category} = localSearchDimensions(new URL(row.loc).pathname);
+   const expected = !area || (area === 'al-jimi' && category)
+     ? '2026-10-07' : !category ? '2026-11-09' : before.get(row.loc);
+   assert.equal(row.lastmod,expected,row.loc);
+ }
 });
 
 test('CORS is bounded and withdrawn URLs lose eligibility without publication',async()=>{const h=await edgeHarness(true,true);let response=await h.request({action:'sync_local_seo_registry'},'https://app.bietalreef.ae');assert.equal(response.headers.get('access-control-allow-origin'),'https://app.bietalreef.ae');assert.equal((await response.json()).withdrawn,1);assert.ok(h.calls.some(call=>call.options.method==='PATCH'&&JSON.parse(call.options.body).sitemap_eligible===false));response=await h.request({action:'local_seo_report'},'https://untrusted.example');assert.equal(response.headers.get('access-control-allow-origin'),null);});

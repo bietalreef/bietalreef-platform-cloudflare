@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { MessageCircle, Send, X, Maximize2, Minimize2 } from 'lucide-react';
+import { MapPin, Building2, Wrench, Send, X, Maximize2, Minimize2 } from 'lucide-react';
 import { sanitizePageContext } from '../lib/publicWeyaakContext';
 
 const copy = {
@@ -31,7 +31,14 @@ export default function WeyakChat() {
   const launcher = useRef(null);
   const composer = useRef(null);
   const last = useRef(null);
-  const origin = useRef('/');
+  const panelRef = useRef(null);
+  const prefix = siteLanguage === 'en' ? '/en' : '';
+  const quick = [
+    ['/uae',MapPin,'دليل الإمارات','UAE directory'],
+    ['/providers',Building2,'الشركات','Businesses'],
+    ['/services',Wrench,'الخدمات','Services'],
+  ];
+  const origin = useRef(siteLanguage==='en'?'/en':'/');
   useEffect(() => {
     if (full) {
       setPortal(document.getElementById('weyaak-full-chat'));
@@ -44,7 +51,7 @@ export default function WeyakChat() {
     }
   }, [router.asPath, full, path]);
   useEffect(() => {
-    const onOpen = () => { setOpen(true); composer.current?.focus(); };
+    const onOpen = () => { setOpen(true); composer.current?.focus({preventScroll:true}); };
     window.addEventListener('weyaak:open', onOpen);
     return () => window.removeEventListener('weyaak:open', onOpen);
   }, []);
@@ -54,7 +61,47 @@ export default function WeyakChat() {
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
   }, [messages.length, input]);
-  useEffect(() => { last.current?.scrollIntoView({ block:'nearest' }); }, [messages.length, loading, full, open]);
+  useEffect(() => {
+    const list = last.current?.parentElement;
+    if (list) list.scrollTop = list.scrollHeight;
+  }, [messages.length,loading,full,open,portal]);
+  useEffect(() => {
+    const el = panelRef.current;
+    if (!el) return;
+    const viewport = window.visualViewport;
+    let frame;
+    function measure() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const normalScale = !viewport || Math.abs(viewport.scale - 1) < 0.02;
+        if (!normalScale) return;
+        const h = viewport?.height || window.innerHeight;
+        const typing = document.activeElement === composer.current;
+        el.style.setProperty('--wy-visible', h + 'px');
+        el.style.setProperty('--wy-offset', (viewport?.offsetTop || 0) + 'px');
+        el.dataset.compact = String(h < 490);
+        el.dataset.typing = String(typing && (window.innerHeight > h + 80 || window.matchMedia('(pointer:coarse)').matches));
+        if (typing && last.current) {
+          const list = last.current.parentElement;
+          list.scrollTop = list.scrollHeight;
+        }
+      });
+    }
+    measure();
+    viewport?.addEventListener('resize',measure);
+    viewport?.addEventListener('scroll',measure);
+    window.addEventListener('resize',measure);
+    el.addEventListener('focusin',measure);
+    el.addEventListener('focusout',measure);
+    return () => {
+      cancelAnimationFrame(frame);
+      viewport?.removeEventListener('resize',measure);
+      viewport?.removeEventListener('scroll',measure);
+      window.removeEventListener('resize',measure);
+      el.removeEventListener('focusin',measure);
+      el.removeEventListener('focusout',measure);
+    };
+  }, [open,full,portal]);
   function hide() { setOpen(false); requestAnimationFrame(() => launcher.current?.focus()); }
   async function send(event) {
     event.preventDefault();
@@ -73,7 +120,7 @@ export default function WeyakChat() {
     finally { busy.current=false; setLoading(false); }
   }
   const visible = full || open;
-  const panel = visible && <section dir={locale==='ar'?'rtl':'ltr'} aria-label={t.title} className={`flex min-w-0 flex-col overflow-hidden rounded-2xl border border-sky-200 bg-white shadow-xl ${full?'h-[min(72dvh,740px)] min-h-[380px]':'fixed inset-x-3 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 mx-auto h-[min(78dvh,660px)] max-w-[440px] sm:mx-0 sm:left-auto sm:right-5 sm:w-[430px]'}`} onKeyDown={event=>{if(event.key==='Escape'&&!full)hide()}}>
+  const panel = visible && <section ref={panelRef} dir={locale==='ar'?'rtl':'ltr'} aria-label={t.title} data-view={full?'full':'quick'} className="wy-panel" onKeyDown={event=>{if(event.key==='Escape'){if(document.activeElement===composer.current)composer.current.blur();else if(!full)hide()}}}>
     <header className="flex shrink-0 items-center gap-2 border-b border-sky-100 bg-sky-50 p-3 text-[#16476a]">
       <img src="/images/weyaak-logo.svg" alt="" width="40" height="40" className="h-10 w-10 object-contain"/>
       <h2 className="flex-1 text-lg font-bold">{t.title}</h2>
@@ -82,10 +129,13 @@ export default function WeyakChat() {
       {!full&&<button type="button" aria-label={t.close} className="rounded-lg p-2 hover:bg-sky-100" onClick={hide}><X size={20}/></button>}
     </header>
     <div className="flex-1 space-y-3 overflow-auto p-4 text-sm leading-7" aria-live="polite">
-      <p className="rounded-xl bg-sky-50 p-3 text-[#16476a]">{t.greeting}</p>
+      <p className="wy-greet">{t.greeting}</p>
+      {!messages.length && <nav className="wy-tiles" aria-label={locale==='ar'?'استكشاف':'Explore'}>
+        {quick.map(([url,Icon,ar,en])=><Link key={url} href={prefix+url} onClick={()=>setOpen(false)}><Icon aria-hidden="true"/><span>{locale==='ar'?ar:en}</span></Link>)}
+      </nav>}
       {context.service&&<p className="text-xs text-slate-600">{t.context}: {context.service}</p>}
-      {!messages.length&&<div className="flex flex-wrap gap-2">{t.choices.map(item=><button type="button" key={item} onClick={()=>{setInput(item);composer.current?.focus()}} className="rounded-xl border border-sky-300 px-3 py-2 text-[#16476a]">{item}</button>)}</div>}
-      {messages.map((item,index)=><div key={index} className={`rounded-xl p-3 whitespace-pre-wrap break-words ${item.role==='user'?'ms-auto max-w-[90%] bg-[#17628b] text-white':'bg-slate-100 text-slate-900'}`}>
+      {!messages.length&&<div className="flex flex-wrap gap-2">{t.choices.map(item=><button type="button" key={item} onClick={()=>{setInput(item);composer.current?.focus({preventScroll:true})}} className="rounded-xl border border-sky-300 px-3 py-2 text-[#16476a]">{item}</button>)}</div>}
+      {messages.map((item,index)=><div key={index} className={`wy-message rounded-xl p-3 whitespace-pre-wrap break-words ${item.role==='user'?'ms-auto max-w-[90%] bg-[#17628b] text-white':'bg-slate-100 text-slate-900'}`}>
         {item.content}
         {item.links?.map(link=><a key={link.href} href={link.href} target="_blank" rel="noreferrer noopener" className="mt-2 block rounded-lg border border-sky-200 bg-white px-2 py-1 text-[#16476a] underline">{link.label}</a>)}
       </div>)}
@@ -93,10 +143,10 @@ export default function WeyakChat() {
       <div ref={last}/>
     </div>
     <footer className="shrink-0 border-t border-sky-100 bg-white p-3">
-      <form onSubmit={send} className="flex items-end gap-2"><textarea ref={composer} aria-label={t.placeholder} placeholder={t.placeholder} rows={2} maxLength={4000} value={input} onChange={e=>setInput(e.target.value)} className="min-w-0 flex-1 resize-none rounded-xl border border-sky-300 p-2 text-base"/><button disabled={loading||!input.trim()} type="submit" aria-label={t.send} className="rounded-xl bg-[#17628b] p-3 text-white disabled:opacity-50"><Send size={20}/></button></form>
+      <form onSubmit={send} className="flex items-end gap-2"><textarea ref={composer} aria-label={t.placeholder} placeholder={t.placeholder} rows={1} maxLength={4000} value={input} onChange={e=>setInput(e.target.value)} className="min-w-0 flex-1 resize-none rounded-xl border border-sky-300 p-2 text-base"/><button disabled={loading||!input.trim()} type="submit" aria-label={t.send} className="rounded-xl bg-[#17628b] p-3 text-white disabled:opacity-50"><Send size={20}/></button></form>
       <p className="mt-2 text-xs leading-5 text-slate-600">{t.privacy}</p>
       <div className="mt-2 flex flex-wrap gap-3 text-xs text-[#16476a]"><a href="https://providers.bietalreef.ae/" className="underline">{t.app}</a><Link href={siteLanguage==='en'?'/en/contact':'/contact'} className="underline">{locale==='ar'?'تواصل معنا':'Contact us'}</Link></div>
     </footer>
   </section>;
-  return full ? (portal ? createPortal(panel,portal) : null) : <>{!open&&<button ref={launcher} type="button" aria-label={t.open} title={t.open} onClick={()=>{setOpen(true);requestAnimationFrame(()=>composer.current?.focus())}} className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#17628b] text-white shadow-lg ring-2 ring-white"><MessageCircle size={27}/></button>}{panel}</>;
+  return full ? (portal ? createPortal(panel,portal) : null) : <>{!open&&<button ref={launcher} type="button" aria-label={t.open} title={t.open} onClick={()=>{setOpen(true)}} className="wy-launch fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#17628b] text-white shadow-lg ring-2 ring-white"><img src="/images/weyaak-logo.svg" width="38" height="38" alt="" className="rounded-full bg-white"/></button>}{panel}</>;
 }

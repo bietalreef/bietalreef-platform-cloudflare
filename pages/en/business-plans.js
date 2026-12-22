@@ -1,3 +1,4 @@
+import { publicPlans } from '../../lib/publicPlans';
 import ScrollToSection from '../../components/ScrollToSection';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -6,16 +7,10 @@ import Footer from '../../components/Footer';
 import FAQ from '../../components/FAQ';
 import { ArrowRight, BadgeCheck, BriefcaseBusiness, Gift, Globe2, ShieldCheck, Sparkles, WalletCards } from 'lucide-react';
 
-const plans = [
-  { name:'Free Plan', badge:'Free', monthly:'0', annual:null, note:'No renewal date', features:['Verified personal account in the Biet Al Reef app','Personal profile and free-plan access','Browse and use the tools available under the system','No publishing quota included in the plan'] },
-  { name:'Digital Presence', badge:'4 cards', monthly:'300', annual:'2,700', save:'Save 25% annually', features:['4 products + 4 services + 4 offers + 4 documents','Google Drive and Google Sheets integration','Weyaak business assistant','Publishing inside the Biet Al Reef app according to plan permissions'] },
-  { name:'Professional Presence', badge:'10 cards', monthly:'500', annual:'4,500', save:'Save 25% annually', featured:true, features:['10 products + 10 services + 10 offers + 10 documents','Dedicated Google Cloud space according to the plan','Google Workspace within annual subscription benefits','Weyaak business assistant according to plan permissions'] },
-];
-
+const plans = publicPlans(true);
 const faqs = [
+  ...plans.slice(1).map(plan=>['How much is '+plan.name+'?',plan.label]),
   ['Is there a free plan?','Yes. The Free Plan costs AED 0, and available benefits depend on account status and system permissions.'],
-  ['How much is the Digital Presence plan?','AED 300 monthly or AED 2,700 annually.'],
-  ['How much is the Professional Presence plan?','AED 500 monthly or AED 4,500 annually.'],
   ['Are public publishing packages separate from the app subscription?','Yes. Public publishing packages are separate from the app subscription, and the corresponding package may be included free with the annual subscription according to the plan.'],
 ];
 
@@ -23,7 +18,7 @@ export default function BusinessPlansEnglish(){
   return <>
     <Head>
       <title>Business Plans & Subscriptions | Biet Al Reef</title>
-      <meta name="description" content="Biet Al Reef business plans: Free, Digital Presence at AED 300 monthly, and Professional Presence at AED 500 monthly, with annual subscription benefits and public publishing options."/>
+      <meta name="description" content="Biet Al Reef business plans: Free, Business, Digital Presence at AED 300 monthly, and Professional Presence at AED 500 monthly, with annual subscription benefits and public publishing options."/>
       <link rel="canonical" href="https://bietalreef.ae/en/business-plans"/>
     </Head>
     <div dir="ltr" className="min-h-screen bg-[#FFFCF7] text-gray-900"><Navbar locale="en"/><main>
@@ -38,12 +33,12 @@ export default function BusinessPlansEnglish(){
 
       <section id="plans" className="mx-auto max-w-7xl px-4 py-16 md:py-20">
         <div className="mb-10"><p className="font-black text-[#B8922B]">Subscription inside the Biet Al Reef app</p><h2 className="mt-2 text-3xl font-black md:text-4xl">Choose your business presence level</h2><p className="mt-3 text-gray-600">The app subscription is separate from public publishing packages, and the prices below are the approved plan prices.</p></div>
-        <div className="grid gap-6 lg:grid-cols-3">
-          {plans.map(plan => <article key={plan.name} className={`relative rounded-[2rem] border bg-white p-7 shadow-sm ${plan.featured?'border-2 border-[#D4AF37] shadow-lg':'border-[#E6DCC8]'}`}>
+        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          {plans.map(plan => <article key={plan.name} className={`relative min-w-0 rounded-[2rem] border bg-white p-5 shadow-sm ${plan.featured?'border-2 border-[#D4AF37] shadow-lg':'border-[#E6DCC8]'}`}>
             {plan.featured && <span className="absolute -top-3 right-6 rounded-full bg-[#D4AF37] px-4 py-1 text-sm font-black text-[#0F3F1A]">Most flexible</span>}
             <div className="flex items-center justify-between gap-3"><WalletCards className="h-9 w-9 text-[#0F3F1A]"/><span className="rounded-full bg-emerald-50 px-3 py-1 text-sm font-black text-emerald-700">{plan.badge}</span></div>
             <h3 className="mt-6 text-2xl font-black">{plan.name}</h3>
-            <div className="mt-5"><span className="text-5xl font-black text-[#0F3F1A]">{plan.monthly}</span><span className="ml-2 font-bold text-gray-500">AED {plan.monthly!=='0'?'monthly':''}</span></div>
+            <div className="mt-5"><span className="text-[clamp(1.45rem,2.1vw,2rem)] font-black text-sky-900">{plan.monthly}</span><span className="ml-2 font-bold text-gray-500">AED {plan.monthly!=='0'?'monthly':''}</span></div>
             {plan.annual && <div className="mt-3 rounded-2xl bg-[#FFF8E5] p-4"><strong className="text-xl text-[#0F3F1A]">AED {plan.annual} annually</strong><p className="mt-1 text-sm font-bold text-[#A95B19]">{plan.save}</p></div>}
             {plan.note && <p className="mt-3 text-sm font-bold text-blue-700">{plan.note}</p>}
             <div className="mt-6 space-y-3">{plan.features.map(x=><div key={x} className="flex items-start gap-3"><BadgeCheck className="mt-1 h-5 w-5 shrink-0 text-emerald-600"/><span className="leading-7 text-gray-700">{x}</span></div>)}</div>

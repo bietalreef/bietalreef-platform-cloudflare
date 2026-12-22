@@ -114,10 +114,12 @@ export default function ProjectDiscovery({ locale = 'ar' }) {
   const available = SERVICE_CATEGORIES.filter(item => !term || `${item.nameAr} ${item.nameEn}`.toLocaleLowerCase().includes(term));
   const visible = term || showAll ? available : available.slice(0, 6);
   const gateways = [
-    { href: `${prefix}/uae`, photo: visualData['general-contracting'].items[3] },
-    { href: `${prefix}/providers`, photo: visualData['interior-design'].items[2] },
-    { href: `${prefix}/services`, photo: visualData['general-maintenance'].items[0] },
-    { href: MARKET_URL, photo: visualData['building-materials'].items[1] },
+    [prefix+'/weyaak',Sparkles,en?'Weyaak':'وياك'],
+    [prefix+'/uae',MapPin,t.gateways[0]],
+    [prefix+'/providers',Building2,t.gateways[1]],
+    [prefix+'/services',Wrench,t.gateways[2]],
+    [MARKET_URL,ShoppingBag,t.gateways[3]],
+    [prefix+'/pricing',Layers,en?'Plans & pricing':'الخطط والأسعار'],
   ];
   const locations = ['/uae/abu-dhabi/al-ain', '/uae/abu-dhabi', '/uae/dubai'];
 
@@ -131,11 +133,8 @@ export default function ProjectDiscovery({ locale = 'ar' }) {
       </div>
     </section>
 
-    <nav className={styles.destinations} aria-label={en ? 'Platform sections' : 'أقسام المنصة'}>
-      {gateways.map((item, i) => <Link key={item.href} href={item.href} className={styles.destination}>
-        <ResponsivePhoto photo={item.photo} locale={locale} />
-        <span>{t.gateways[i]}</span>
-      </Link>)}
+    <nav className="wy-tiles br-shortcuts" aria-label={en?'Platform sections':'أقسام المنصة'}>
+      {gateways.map(([url,Icon,label])=><Link key={url} href={url}><Icon aria-hidden="true"/><span>{label}</span></Link>)}
     </nav>
 
     <HomeSectorShowcase locale={en ? 'en' : 'ar'} />

@@ -39,12 +39,12 @@ export default function ProviderSectorCards({ locale = 'ar' }) {
                 <p><a href="https://u.ae/en/information-and-services/justice-safety-and-the-law/building-safety" target="_blank" rel="noopener noreferrer">{en ? 'UAE Government: building safety' : 'حكومة الإمارات: سلامة المباني'}</a></p>
                 <p><a href="https://pages.dmt.gov.ae/en/Engineering-Firms" target="_blank" rel="noopener noreferrer">{en ? 'Abu Dhabi: engineering firms with valid classification' : 'أبوظبي: الشركات الهندسية ذات التصنيف الساري'}</a></p></>}
             </DirectoryReadingDialog>
-            {primary ? <Link className={styles.explore} href={primary.href}>{en ? 'Explore' : 'استكشف'}<Arrow aria-hidden="true"/></Link> : <a className={styles.explore} href="https://wa.me/971564456337">{en ? 'Customer service' : 'خدمة العملاء'}<Arrow aria-hidden="true"/></a>}
+            {primary ? <Link className={styles.explore} href={primary.href}>{en ? 'Explore' : 'استكشف'}<Arrow aria-hidden="true"/></Link> : <a className={styles.explore} href={en?'/en/weyaak':'/weyaak'}>{en ? 'Ask Weyaak' : 'اسأل وياك'}<Arrow aria-hidden="true"/></a>}
           </div>
         </div>
       </article>;
     })}
   </div>
-  {query && !sectors.length && <p className={styles.result}>{en ? 'Try another term or contact customer service.' : 'جرّب كلمة أخرى أو تواصل مع خدمة العملاء.'} <a href="https://wa.me/971564456337">{en ? 'Contact customer service' : 'تواصل مع خدمة العملاء'}</a></p>}
+  {query && !sectors.length && <p className={styles.result}>{en ? 'Try another term or ask Weyaak.' : 'جرّب كلمة أخرى أو اسأل وياك.'} <a href={en?'/en/weyaak':'/weyaak'}>{en ? 'Ask Weyaak' : 'اسأل وياك'}</a></p>}
   </>;
 }

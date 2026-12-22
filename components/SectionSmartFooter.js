@@ -18,7 +18,7 @@ import { UAE_EMIRATES } from '../data/siteTaxonomy';
 import { UAE_MAIN_SECTORS } from '../data/directoryDiscovery';
 import { getSectionCardHref } from '../lib/sectionCardRoutes';
 
-const WHATSAPP_URL = 'https://wa.me/971564456337';
+
 
 const FALLBACK_ACTIVITIES = [
   { slug: 'construction-contracting', ar: 'المقاولات والبناء', en: 'Construction & Contracting' },
@@ -61,7 +61,7 @@ const CONFIG = {
       { ar: 'حمّل التطبيق وانضم كشركة متخصصة', en: 'Download the app and join as a provider', hrefAr: 'https://play.google.com/store/apps/details?id=ae.bietalreef.app', hrefEn: 'https://play.google.com/store/apps/details?id=ae.bietalreef.app', icon: Building2, descAr: 'ابدأ تجهيز ملف النشاط المعتمد من التطبيق.', descEn: 'Start preparing an approved business profile in the app.' },
       { ar: 'تصفح الأنشطة الرئيسية', en: 'Browse main activities', hrefAr: '/providers', hrefEn: '/en/providers', icon: Users, descAr: 'اختر النشاط ثم افتح التخصص المناسب.', descEn: 'Choose an activity, then open the right specialty.' },
       { ar: 'اطلب عرض سعر', en: 'Request a quotation', hrefAr: '/weyaak', hrefEn: '/en/weyaak', icon: FileText, descAr: 'أرسل احتياج المشروع بشكل منظم.', descEn: 'Send the project need in a structured way.' },
-      { ar: 'تواصل مع فريق الانضمام', en: 'Talk to onboarding', hrefAr: WHATSAPP_URL, hrefEn: WHATSAPP_URL, icon: MessageCircle, descAr: 'احصل على توجيه مباشر قبل التسجيل.', descEn: 'Get direct guidance before registration.' },
+      { ar: 'اسأل وياك', en: 'Ask Weyaak', hrefAr: '/weyaak', hrefEn: '/en/weyaak', icon: MessageCircle, descAr: 'اكتشف الخدمات والمختصين.', descEn: 'Explore services and specialists.' },
     ],
     journey: [
       { ar: 'تعرف على آلية الانضمام', en: 'Learn how joining works', hrefAr: '/how-it-works', hrefEn: '/en/how-it-works' },
@@ -102,7 +102,7 @@ const CONFIG = {
       { ar: 'ابدأ طلب خدمة', en: 'Start a service request', hrefAr: '/weyaak', hrefEn: '/en/weyaak', icon: Search, descAr: 'أرسل الخدمة والموقع والتفاصيل.', descEn: 'Send the service, location and details.' },
       { ar: 'تصفح الأنشطة الرئيسية', en: 'Browse main activities', hrefAr: '/services', hrefEn: '/en/services', icon: Wrench, descAr: 'افتح النشاط ثم الخدمة المناسبة.', descEn: 'Open the activity, then the right service.' },
       { ar: 'تصفح الشركات والمهنيين', en: 'Browse service providers', hrefAr: '/providers', hrefEn: '/en/providers', icon: Users, descAr: 'انتقل إلى ملفات الشركات.', descEn: 'Move to published provider profiles.' },
-      { ar: 'تحدث مع فريق بيت الريف', en: 'Talk to Biet Al Reef', hrefAr: WHATSAPP_URL, hrefEn: WHATSAPP_URL, icon: MessageCircle, descAr: 'اطلب مساعدة مباشرة في تحديد المسار.', descEn: 'Ask for direct help choosing the right path.' },
+      { ar: 'اسأل وياك', en: 'Ask Weyaak', hrefAr: '/weyaak', hrefEn: '/en/weyaak', icon: MessageCircle, descAr: 'اكتشف الخدمات والمختصين.', descEn: 'Explore services and specialists.' },
     ],
     journey: [
       { ar: 'حدد نوع الخدمة', en: 'Define the service type', hrefAr: '/services', hrefEn: '/en/services' },
@@ -143,7 +143,7 @@ const CONFIG = {
       { ar: 'فتح سوق بيت الريف', en: 'Open Biet Al Reef Market', hrefAr: 'https://app.bietalreef.ae/', hrefEn: 'https://app.bietalreef.ae/', icon: Search, descAr: 'ابدأ من فئة المنتج أو المادة.', descEn: 'Start with the product or material category.' },
       { ar: 'اطلب تسعير مواد', en: 'Request material pricing', hrefAr: '/weyaak', hrefEn: '/en/weyaak', icon: ClipboardList, descAr: 'أرسل الكمية والمواصفات والموقع.', descEn: 'Send quantity, specifications and location.' },
       { ar: 'تصفح الموردين والمتاجر', en: 'Browse suppliers and stores', hrefAr: '/providers', hrefEn: '/en/providers', icon: Store, descAr: 'انتقل إلى ملفات الشركات.', descEn: 'Move to published supplier profiles.' },
-      { ar: 'مساعدة في التوريد', en: 'Sourcing help', hrefAr: WHATSAPP_URL, hrefEn: WHATSAPP_URL, icon: MessageCircle, descAr: 'احصل على توجيه مباشر لمسار التوريد.', descEn: 'Get direct guidance for the sourcing path.' },
+      { ar: 'اسأل وياك', en: 'Ask Weyaak', hrefAr: '/weyaak', hrefEn: '/en/weyaak', icon: MessageCircle, descAr: 'اكتشف الخدمات والمختصين.', descEn: 'Explore services and specialists.' },
     ],
     journey: [
       { ar: 'حدد نوع المنتج أو المادة', en: 'Define the product or material type', hrefAr: 'https://app.bietalreef.ae/', hrefEn: 'https://app.bietalreef.ae/' },

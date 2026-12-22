@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 
 const socialLinks = [
-  { href: 'https://wa.me/971564456337', label: 'WhatsApp', brand: 'whatsapp/25D366' },
+
   { href: 'https://www.instagram.com/bietalreef?igsh=Mzg0cDR4Y3YzbmJn', label: 'Instagram', brand: 'instagram/E4405F' },
   { href: 'https://www.facebook.com/share/14fy6hGM7SJ/', label: 'Facebook', brand: 'facebook/1877F2' },
   { href: 'https://youtube.com/@bietalreef', label: 'YouTube', brand: 'youtube/FF0033' },

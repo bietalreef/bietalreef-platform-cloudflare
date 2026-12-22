@@ -357,3 +357,42 @@ html{scroll-behavior:smooth}
 .wy-panel>header select{font-size:16px}
 .wy-panel[data-view=full][data-typing=true]{inset-inline:0}
 @media(max-width:560px){.wy-panel[data-typing=true]{inset-inline:0}}
+
+/* Keep touch inputs at readable size without suppressing manual zoom. */
+@media(max-width:1024px),(pointer:coarse){
+ body :is(textarea,select,input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden])){font-size:max(16px,1rem)!important}
+}
+html:has(.wy-screen),body:has(.wy-screen){overflow:hidden;overscroll-behavior:none}
+.wy-screen{background:#f3f8fe;height:100dvh}
+.wy-panel[data-view=full],.wy-panel[data-view=full][data-typing=true]{
+ position:fixed;z-index:70;inset:auto 0 auto;top:var(--wy-offset,0px);height:var(--wy-visible,100dvh);
+ width:100%;max-width:960px;margin-inline:auto;border:0;border-radius:0;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+}
+.wy-panel>header{background:white;padding:8px 14px}
+.wy-panel>header select,.wy-panel>footer form textarea{font-size:16px!important;line-height:24px}
+.wy-panel>[aria-live]{background:linear-gradient(180deg,#f0f7ff,white 65%);scroll-padding:12px}
+.wy-panel .wy-greet{margin-block:clamp(8px,4vh,44px) 20px;text-align:center}
+.wy-panel .wy-tiles,.br-shortcuts.wy-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wy-panel .wy-tiles a{background:white;box-shadow:0 4px 14px #173e6407}
+.wy-panel .wy-tiles a:hover{background:#edf6ff}
+.wy-intents,.br-action-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wy-intents button,.br-action-pair>:is(a,button){line-height:1.45;overflow-wrap:anywhere;min-width:0;padding:10px 5px;text-align:center;font-size:14px}
+.br-action-pair svg{flex:none}
+.wy-panel>footer form{border:1px solid #bcd9f1;border-radius:25px;padding:4px;gap:4px}
+.wy-panel>footer form:focus-within{box-shadow:0 0 0 2px #b7dcff}
+.wy-panel>footer form textarea{border:0;outline:0;padding:10px 3px;background:transparent}
+.wy-panel>footer form button{border-radius:50%;flex:0 0 44px;height:44px}
+.wy-panel>footer form .wy-photo{color:#16659c;background:#eff7ff}
+.wy-panel>footer p,.wy-panel>footer div{font-size:12px;text-align:center;justify-content:center}
+.wy-panel>footer [role=alert]{font-size:13px}
+.wy-panel[data-compact=true]>footer div:has(img){display:flex}
+.wy-launch{bottom:calc(14px + env(safe-area-inset-bottom));right:12px}
+@media(max-width:640px){
+ body:has(.wy-panel[data-view=quick]){overflow:hidden}
+ .wy-panel[data-view=quick],.wy-panel[data-view=quick][data-typing=true]{inset-inline:0;top:var(--wy-offset,0px);height:var(--wy-visible,100dvh);width:100%;border:0;border-radius:0;padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom)}
+ .br-action-pair>:is(a,button){flex-direction:column;gap:6px}
+ .br-action-pair button svg:last-child:not(:first-child){display:none}
+ .wy-launch{width:46px;height:46px}
+ .wy-launch img{width:32px;height:32px}
+}

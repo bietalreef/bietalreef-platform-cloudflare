@@ -103,7 +103,7 @@ function SectorCard({sector,sectionKey,locale,locationRoot,locationMode}) {
       </details>}
       {primary?<Link href={primary.href} aria-label={(en?'Explore ':'استكشف ')+sector.name[locale]} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-xl bg-[#185b87] px-2 py-2 text-center text-xs font-bold leading-5 text-white hover:bg-[#12486b] sm:text-sm">
         {en?'Explore':'استكشف'}<ArrowUpLeft size={16} className={'shrink-0 '+(en?'rotate-180':'')} aria-hidden="true"/>
-      </Link>:<a href="https://wa.me/971564456337" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[#185b87] px-2 text-center text-xs font-bold text-[#185b87]">{en?'Contact customer service':'تواصل مع خدمة العملاء'}</a>}
+      </Link>:<a href={en?'/en/weyaak':'/weyaak'} className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[#185b87] px-2 text-center text-xs font-bold text-[#185b87]">{en?'Ask Weyaak':'اسأل وياك'}</a>}
     </div>
   </article>;
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { MapPin, Building2, Wrench, ImagePlus, Send, X, Maximize2, } from 'lucide-react';
+import { MapPin, Building2, Wrench, ImagePlus, Mic, Square, Send, X, } from 'lucide-react';
 import { sanitizePageContext } from '../lib/publicWeyaakContext';
 
 const copy = {
@@ -245,43 +245,133 @@ export default function WeyakChat() {
   async function send(event, selected = null) {
     event?.preventDefault();
     const message = selected?.label || input.trim();
-    if (!message || busy.current) return;
+    const file=selected?null:attachment?.blob;
+    if ((!message&&!file) || busy.current || recording || (preparing&&file)) return;
     busy.current = true;
     setInput(''); setLoading(true);
-    setMessages(items => [...items,{ role:'user',content:message }]);
+    if(message)setMessages(items => [...items,{ role:'user',content:message }]);
     try {
-      const response = await fetch('/api/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ message, history:messages.map(({role,content})=>({role,content})).slice(-16), state, pagePath:context.path || '/',pageContext:context, siteLanguage, locale, choice:selected?.value }) });
+      const media=file?{type:file.type,data:await new Promise((resolve,reject)=>{
+        const reader=new FileReader();reader.onerror=reject;
+        reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.readAsDataURL(file);
+      })}:undefined;
+      const response = await fetch('/api/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ media, message, history:messages.map(({role,content})=>({role,content})).slice(-16), state, pagePath:context.path || '/',pageContext:context, siteLanguage, locale, choice:selected?.value }) });
       const data = await response.json();
       if (!response.ok || data.error_code) throw new Error('CHAT_FAILED');
+      if(file){
+        if(!data.mediaReceived)throw Error('UPLOAD_FAILED');
+        clearAttachment();
+        setMessages(items=>[...items,{role:'assistant',content:mediaTexts[5]}]);
+        if(!message)return;
+      }
       setState(data.state || {});
       setMessages(items=>[...items,{role:'assistant',content:typeof data.reply==='string'?data.reply:t.error,links:Array.isArray(data.links)?data.links:[], cards:data.cards||[], choices:data.choices||[]}]);
     } catch { setMessages(items=>[...items,{role:'assistant',content:t.error}]); }
     finally { busy.current=false; setLoading(false); }
   }
+  const [recording,setRecording]=useState(false);
+  const [preparing,setPreparing]=useState(false);
+  const [micError,setMicError]=useState(false);
+  const capture=useRef(null);
+  const generation=useRef(0);
+  const mediaTexts={
+    ar:['تسجيل صوت','إيقاف','تعذّر التسجيل. راجع إذن الميكروفون أو استخدم النص.','إرفاق صورة','إغلاق','تم استلام المرفق مؤقتًا دون تحليل. اكتب المطلوب لمتابعة البحث.','الصورة حتى 5 MB والصوت حتى 20 ثانية. الإرسال مؤقت دون تحليل.'],
+    en:['Record audio','Stop','Recording unavailable. Check microphone permission or type instead.','Attach image','Close','Attachment received temporarily without analysis. Type your request to continue.','Images up to 5 MB, voice up to 20 seconds. Temporary upload without analysis.'],
+    hi:['आवाज़ रिकॉर्ड करें','रोकें','रिकॉर्ड नहीं हुआ। माइक्रोफ़ोन की अनुमति जाँचें या लिखें।','चित्र जोड़ें','बंद करें','फ़ाइल अस्थायी रूप से मिली। विश्लेषण उपलब्ध नहीं है। अपना सवाल लिखें।','चित्र 5 MB तक, आवाज़ 20 सेकंड तक। अस्थायी अपलोड, विश्लेषण नहीं।'],
+    ur:['آواز ریکارڈ کریں','روکیں','ریکارڈنگ دستیاب نہیں۔ اجازت دیکھیں یا لکھیں۔','تصویر لگائیں','بند کریں','فائل عارضی طور پر موصول ہوئی۔ تجزیہ دستیاب نہیں۔ اپنا سوال لکھیں۔','تصویر 5 MB اور آواز 20 سیکنڈ تک۔ عارضی اپ لوڈ، بغیر تجزیے کے۔'],
+    bn:['রেকর্ড করুন','থামান','রেকর্ড করা যায়নি। মাইকের অনুমতি দেখুন বা লিখুন।','ছবি যোগ করুন','বন্ধ করুন','ফাইল সাময়িকভাবে গৃহীত হয়েছে। বিশ্লেষণ করা হয়নি। প্রশ্ন লিখুন।','ছবি ৫ MB ও অডিও ২০ সেকেন্ড পর্যন্ত। সাময়িক আপলোড, বিশ্লেষণ নেই।']
+  }[locale];
+  function stopCapture(discard=false){
+    if(discard)generation.current++;
+    const session=capture.current;
+    if(!session)return;
+    clearTimeout(session.timer);
+    if(session.rec.state!=='inactive')session.rec.stop();
+    session.stream.getTracks().forEach(track=>track.stop());
+    capture.current=null;
+  }
+  useEffect(()=>{
+    const cancel=()=>{stopCapture(true);setRecording(false);setPreparing(false)};
+    const hidden=()=>{if(document.hidden)cancel()};
+    router.events?.on('routeChangeStart',cancel);
+    document.addEventListener('visibilitychange',hidden);
+    window.addEventListener('pagehide',cancel);
+    return ()=>{router.events?.off('routeChangeStart',cancel);document.removeEventListener('visibilitychange',hidden);window.removeEventListener('pagehide',cancel);stopCapture(true)};
+  },[]);
+  useEffect(()=>{if(!full&&!open){stopCapture(true);setPreparing(false);setRecording(false)}},[full,open]);
+  async function record(){
+    if(recording){stopCapture();return}
+    if(preparing||loading||attachment)return;
+    const id=++generation.current;
+    setPreparing(true);setMicError(false);setMediaError(false);
+    let stream;
+    try{
+      if(!window.MediaRecorder||!navigator.mediaDevices?.getUserMedia)throw Error();
+      stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+      if(id!==generation.current){stream.getTracks().forEach(t=>t.stop());return}
+      const rec=new MediaRecorder(stream),chunks=[];
+      const session={rec,stream};
+      capture.current=session;
+      rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+      rec.onerror=()=>{if(id===generation.current){stopCapture(true);setMicError(true);setRecording(false);setPreparing(false)}};
+      rec.onstop=async()=>{
+        clearTimeout(session.timer);stream.getTracks().forEach(t=>t.stop());
+        if(id!==generation.current)return;
+        capture.current=null;setRecording(false);setPreparing(true);
+        try{
+          const ctx=new OfflineAudioContext(1,1,16000);
+          const decoded=await ctx.decodeAudioData(await new Blob(chunks).arrayBuffer());
+          const samples=decoded.getChannelData(0).subarray(0,320000);
+          if(samples.length<1600)throw Error();
+          const buf=new ArrayBuffer(44+samples.length*2),v=new DataView(buf);
+          const tag=(pos,s)=>[...s].forEach((c,i)=>v.setUint8(pos+i,c.charCodeAt(0)));
+          tag(0,'RIFF');tag(8,'WAVEfmt ');tag(36,'data');
+          for(const [p,n] of [[4,buf.byteLength-8],[16,16],[24,16000],[28,32000],[40,buf.byteLength-44]])v.setUint32(p,n,true);
+          for(const [p,n] of [[20,1],[22,1],[32,2],[34,16]])v.setUint16(p,n,true);
+          samples.forEach((n,i)=>v.setInt16(44+i*2,Math.max(-1,Math.min(1,n))*32767,true));
+          if(id===generation.current)attach(new Blob([buf],{type:'audio/wav'}));
+        }catch{if(id===generation.current)setMicError(true)}
+        finally{if(id===generation.current)setPreparing(false)}
+      };
+      rec.start();setRecording(true);setPreparing(false);
+      session.timer=setTimeout(()=>{if(capture.current===session)stopCapture()},20000);
+    }catch{stream?.getTracks().forEach(t=>t.stop());if(id===generation.current){capture.current=null;setPreparing(false);setMicError(true)}}
+  }
+  function attach(blob){
+    const url=URL.createObjectURL(blob);
+    if(attachmentUrl.current)URL.revokeObjectURL(attachmentUrl.current);
+    attachmentUrl.current=url;setAttachment({url,blob});
+  }
   function clearAttachment(){if(attachmentUrl.current)URL.revokeObjectURL(attachmentUrl.current);attachmentUrl.current=null;setAttachment(null)}
   useEffect(()=>()=>{if(attachmentUrl.current)URL.revokeObjectURL(attachmentUrl.current)},[]);
   async function selectImage(event){
     const file=event.target.files?.[0];event.target.value='';if(!file)return;
-    clearAttachment();setMediaError(false);
+    const id=++generation.current;setMediaError(false);setMicError(false);
     if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){setMediaError(true);return}
     try{
+      setPreparing(true);
       const image=await createImageBitmap(file);
       const scale=Math.min(1,1600/Math.max(image.width,image.height));
       const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));
       canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);image.close();
-      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.85));if(!blob)throw Error('INVALID_IMAGE');
-      const url=URL.createObjectURL(blob);if(attachmentUrl.current)URL.revokeObjectURL(attachmentUrl.current);attachmentUrl.current=url;setAttachment(url);
-    }catch{setMediaError(true)}
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.8));if(!blob||blob.size>1500000)throw Error('INVALID_IMAGE');
+      if(id===generation.current)attach(blob);
+    }catch{if(id===generation.current)setMediaError(true)}
+    finally{if(id===generation.current)setPreparing(false)}
   }
   const visible = full || open;
-  const previewLabel=t.preview ?? (locale==='ar'?'معاينة صورة':'Preview image');
-  const panel = visible && <section ref={panelRef} lang={locale} dir={['ar','ur'].includes(locale)?'rtl':'ltr'} aria-label={t.title} data-view={full?'full':'quick'} className="wy-panel" onKeyDown={event=>{if(event.key==='Escape'){if(document.activeElement===composer.current)composer.current.blur();else if(!full)hide()}}}>
+  const previewLabel=mediaTexts[3];
+  function closeWindow(){
+    stopCapture(true);setRecording(false);setPreparing(false);clearAttachment();
+    if(!full){hide();return}
+    setOpen(false);void router.push(origin.current===path?prefix+'/':origin.current)
+  }
+  const panel = visible && <section ref={panelRef} lang={locale} dir={['ar','ur'].includes(locale)?'rtl':'ltr'} aria-label={t.title} data-view={full?'full':'quick'} className="wy-panel" onKeyDown={event=>{if(event.key==='Escape'){if(document.activeElement===composer.current)composer.current.blur();else closeWindow()}}}>
     <header className="flex shrink-0 items-center gap-2 border-b border-sky-100 bg-sky-50 p-3 text-[#16476a]">
       <img src="/images/weyaak-logo.svg" alt="" width="40" height="40" className="h-10 w-10 object-contain"/>
       <h2 className="flex-1 text-lg font-bold">{t.title}</h2>
       <select aria-label={t.language ?? (locale==='ar'?'لغة المحادثة':'Chat language')} value={locale} onChange={e=>{setManualLocale(e.target.value);try {sessionStorage.setItem('wy.language',e.target.value)} catch {}}} style={{fontSize:16,maxWidth:"45%"}} className="rounded border border-sky-300 bg-white p-2"><option value="ar">العربية</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="bn">বাংলা</option></select>
-      <button type="button" className="rounded-lg p-2 hover:bg-sky-100" aria-label={full?t.back:t.expand} title={full?t.back:t.expand} onClick={()=>{if(full){setOpen(false);void router.push(origin.current===path?(siteLanguage==='en'?'/en':'/'):origin.current)}else{void router.push(siteLanguage==='en'?'/en/weyaak':'/weyaak')}}}>{full?<X size={20}/>:<Maximize2 size={20}/>}</button>
-      {!full&&<button type="button" aria-label={t.close} className="rounded-lg p-2 hover:bg-sky-100" onClick={hide}><X size={20}/></button>}
+      <button type="button" aria-label={mediaTexts[4]} title={mediaTexts[4]} className="rounded-full p-2 hover:bg-sky-100" onClick={closeWindow}><X size={22}/></button>
     </header>
     <div className="flex-1 space-y-3 overflow-auto p-4 text-sm leading-7" aria-live="polite">
       <p className="wy-greet">{t.greeting}</p>
@@ -307,8 +397,13 @@ export default function WeyakChat() {
     </div>
     <footer className="shrink-0 border-t border-sky-100 bg-white p-3">
       <input ref={imagePicker} type="file" accept="image/jpeg,image/png,image/webp" onChange={selectImage} hidden/>{mediaError&&<span role="alert">{t.invalid ?? (locale==='ar'?'صورة غير صالحة أو أكبر من 5 ميغابايت':'Invalid image or over 5 MB')}</span>}
-      {attachment&&<div className="mb-2 flex items-center gap-2 text-xs"><img src={attachment} alt={t.local ?? (locale==='ar'?'معاينة محلية':'Local preview')} className="h-12 w-16 rounded object-cover"/><span>{t.notice ?? (locale==='ar'?'معاينة محلية فقط، لم تُرسل أو تُحلّل.':'Local preview only, not sent or analysed.')}</span><button type="button" className="underline" onClick={clearAttachment}>{t.remove ?? (locale==='ar'?'حذف':'Remove')}</button></div>}
-      <form onSubmit={send} className="flex items-end gap-2"><button type="button" className="wy-photo" aria-label={previewLabel} title={previewLabel} onClick={()=>imagePicker.current?.click()}><ImagePlus size={21}/></button><textarea ref={composer} aria-label={t.placeholder} placeholder={t.placeholder} rows={1} maxLength={4000} value={input} onChange={e=>setInput(e.target.value)} className="min-w-0 flex-1 resize-none rounded-xl border border-sky-300 p-2 text-base"/><button disabled={loading||!input.trim()} type="submit" aria-label={t.send} className="rounded-xl bg-[#17628b] p-3 text-white disabled:opacity-50"><Send size={20}/></button></form>
+      {micError&&<span role="alert">{mediaTexts[2]}</span>}
+      {attachment&&<div className="wy-preview">
+        {attachment.blob.type==='audio/wav'?<audio controls src={attachment.url} aria-label={mediaTexts[0]}/>:<img src={attachment.url} alt={previewLabel} width="64" height="48"/>}
+        <button type="button" disabled={loading} onClick={clearAttachment}>{t.remove ?? (locale==='ar'?'حذف':'Remove')}</button>
+      </div>}
+      {(attachment||recording)&&<small role="status">{mediaTexts[6]}</small>}
+      <form onSubmit={send} className="flex items-end gap-2"><button type="button" disabled={loading||preparing||recording||!!attachment} className="wy-photo" aria-label={previewLabel} title={previewLabel} onClick={()=>imagePicker.current?.click()}><ImagePlus size={21}/></button><button type="button" className="wy-photo" disabled={preparing||loading||!!attachment} aria-pressed={recording} aria-label={recording?mediaTexts[1]:mediaTexts[0]} title={mediaTexts[0]+' · 20s'} onClick={record}>{recording?<Square size={18} fill="currentColor"/>:<Mic size={21}/>}</button><textarea ref={composer} aria-label={t.placeholder} placeholder={t.placeholder} rows={1} maxLength={4000} value={input} onChange={e=>setInput(e.target.value)} className="min-w-0 flex-1 resize-none rounded-xl border border-sky-300 p-2 text-base"/><button disabled={loading||recording||(!input.trim()&&!attachment)} type="submit" aria-label={t.send} className="rounded-xl bg-[#17628b] p-3 text-white disabled:opacity-50"><Send size={20}/></button></form>
       <p className="mt-2 text-xs leading-5 text-slate-600">{t.privacy}</p>
       <div className="mt-2 flex flex-wrap gap-3 text-xs text-[#16476a]"><a href="https://providers.bietalreef.ae/" className="underline">{t.app}</a><Link href={siteLanguage==='en'?'/en/contact':'/contact'} className="underline">{t.contact ?? (locale==='ar'?'تواصل معنا':'Contact us')}</Link></div>
     </footer>

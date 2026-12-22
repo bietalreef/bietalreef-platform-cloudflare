@@ -401,3 +401,12 @@ body.locale-en .wy-panel[dir=rtl] :is(h2,p,span,a,button,textarea,select),body.l
 .wy-panel[dir] :is(textarea,select){text-align:start!important}
 .wy-panel[data-view=full] > footer form{max-width:760px;margin:auto}
 .wy-panel[data-view=full] > [aria-live]{padding-inline:max(12px,calc((100% - 760px)/2))}
+
+.wy-panel>footer form button[aria-pressed=true]{color:#b42318;background:#ffe6e5}
+.wy-panel>footer .wy-preview{display:flex;align-items:center;gap:8px;margin:0 0 5px}
+.wy-preview audio{width:min(280px,70%);height:42px}
+.wy-preview img{max-height:54px;object-fit:contain}
+.wy-preview button{padding:6px 10px}
+.wy-panel>footer small{display:block;font-size:12px;line-height:1.3}
+.wy-panel>footer form button:disabled{opacity:.5}
+@media(max-width:380px){.wy-panel>footer{padding:6px}.wy-panel>footer form{gap:0}.wy-panel>footer form textarea{font-size:16px!important}}

@@ -29,7 +29,7 @@ export default function AlAinConstructionFooter({locale='ar',areas=[],showAreas=
         <ul className={styles.linkList}><li><a href="https://binaa.dmt.gov.ae/" target="_blank" rel="noopener noreferrer">{en?'Binaa platform':'منصة بناء'}</a></li><li><a href="https://www.dmt.gov.ae/AAM/" target="_blank" rel="noopener noreferrer">{en?'Al Ain City Municipality':'بلدية مدينة العين'}</a></li><li><a href="https://pages.dmt.gov.ae/en/Engineering-Firms" target="_blank" rel="noopener noreferrer">{en?'Check firm classifications':'التحقق من تصنيف الشركات'}</a></li></ul>
       </FooterGroup>
       <FooterGroup id="construction-footer-business" locale={locale} title={en?'Biet Alreef for business':'بيت الريف للأعمال'} summary={en?'Requests and business tools':'الطلبات وأدوات الشركات'}>
-        <ul className={styles.linkList}><li><Link href={`${prefix}/request-quote?city=al-ain&category=general-contracting`}>{en?'Request a quotation':'طلب عرض سعر'}</Link></li><li><Link href={`${prefix}/business-solutions`}>{en?'Business solutions':'حلول الأعمال'}</Link></li><li><Link href={`${prefix}/weyaak-ai`}>{en?'Meet Weyaak':'تعرّف على وياك'}</Link></li><li><a href="https://providers.bietalreef.ae/">{en?'Open the app':'افتح التطبيق'}</a></li></ul>
+        <ul className={styles.linkList}><li><Link href={`${prefix}/weyaak?city=al-ain&category=general-contracting`}>{en?'Request a quotation':'طلب عرض سعر'}</Link></li><li><Link href={`${prefix}/business-solutions`}>{en?'Business solutions':'حلول الأعمال'}</Link></li><li><Link href={`${prefix}/weyaak-ai`}>{en?'Meet Weyaak':'تعرّف على وياك'}</Link></li><li><a href="https://providers.bietalreef.ae/">{en?'Open the app':'افتح التطبيق'}</a></li></ul>
       </FooterGroup>
     </div>
   </nav>;

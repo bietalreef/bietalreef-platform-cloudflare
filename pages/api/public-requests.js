@@ -62,7 +62,6 @@ function normalizePayload(body, requestNumber) {
 }
 
 function pickRpc(formType) {
-  if (formType === 'quote') return 'submit_public_quote_request';
   if (formType === 'inquiry') return 'submit_public_website_inquiry';
   return null;
 }
@@ -98,6 +97,9 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, message: 'Method not allowed' });
   }
 
+  // The public website must never create formal quote requests.
+  if (req.body?.formType === 'quote') return res.status(403).json({ ok: false, code: 'QUOTE_APP_ONLY' });
+
   if (!SUPABASE_URL || !SUPABASE_PUBLIC_KEY) {
     return res.status(500).json({
       ok: false,
@@ -115,7 +117,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, message: 'نوع الطلب غير صحيح.' });
   }
 
-  const requestNumber = createRequestNumber(formType === 'quote' ? 'BRQ' : 'BRI');
+  const requestNumber = createRequestNumber('BRI');
   const payload = normalizePayload(req.body, requestNumber);
   payload.user_agent = req.headers['user-agent'] || '';
 

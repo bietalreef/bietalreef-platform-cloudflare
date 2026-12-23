@@ -191,7 +191,7 @@ export default function ProductDetailPage({ product, locale = 'ar' }) {
   const title = isEn
     ? `${product.name} by ${product.providerName} | ${formattedPrice ? `From AED ${formattedPrice}` : 'Request price'}`
     : `${product.name} من ${product.providerName} | ${formattedPrice ? `يبدأ من ${formattedPrice} درهم` : 'اطلب السعر'}`;
-  const requestHref = `/request-quote?provider=${encodeURIComponent(product.providerSlug)}${isEn ? '&lang=en' : ''}&productId=${encodeURIComponent(product.code || product.id)}&product=${encodeURIComponent(product.name)}`;
+  const requestHref = `${isEn ? '/en' : ''}/weyaak?provider=${encodeURIComponent(product.providerSlug)}${isEn ? '&lang=en' : ''}&productId=${encodeURIComponent(product.code || product.id)}&product=${encodeURIComponent(product.name)}`;
   const policyHref = `${isEn ? '/en' : ''}/providers/arkleen/shipping-returns`;
   const productSchema = buildProductSchema(product, canonical, gallery);
   const breadcrumbSchema = {

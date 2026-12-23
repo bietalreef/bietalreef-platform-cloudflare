@@ -130,7 +130,7 @@ export function UaeDirectoryExploreFooter({
         { title: emirate ? (isEn ? `Areas in ${emirate.nameEn}` : `مناطق ${emirate.nameAr}`) : (isEn ? 'UAE emirates' : 'إمارات الدولة'), text: isEn ? 'Start by location' : 'ابدأ حسب المكان', icon: icons.location, links: locationLinks },
         sectorGroup,
         { title: isEn ? 'Biet Al Reef Market' : 'سوق بيت الريف', text: isEn ? 'Materials and products' : 'مواد ومنتجات المشروع', icon: icons.products, links: UAE_PRODUCT_CATEGORIES.map((item) => ({ label: isEn ? item.nameEn : item.nameAr, href: 'https://app.bietalreef.ae/' })) },
-        { title: isEn ? 'Guides and useful content' : 'مقالات ومحتوى مفيد', text: isEn ? 'Helpful project resources' : 'أدلة تساعد مشروعك', icon: icons.support, links: isEn ? [{ label: 'Biet Al Reef articles', href: '/en/blog' }, { label: 'Request a quotation', href: '/en/request-quote' }, { label: 'How the platform works', href: '/en/how-it-works' }] : [{ label: 'مقالات بيت الريف', href: '/blog' }, { label: 'طلب عرض سعر واضح', href: '/request-quote' }, { label: 'طريقة عمل المنصة', href: '/how-it-works' }] },
+        { title: isEn ? 'Guides and useful content' : 'مقالات ومحتوى مفيد', text: isEn ? 'Helpful project resources' : 'أدلة تساعد مشروعك', icon: icons.support, links: isEn ? [{ label: 'Biet Al Reef articles', href: '/en/blog' }, { label: 'Request a quotation', href: '/en/weyaak' }, { label: 'How the platform works', href: '/en/how-it-works' }] : [{ label: 'مقالات بيت الريف', href: '/blog' }, { label: 'طلب عرض سعر واضح', href: '/weyaak' }, { label: 'طريقة عمل المنصة', href: '/how-it-works' }] },
       ];
   const footerTitle = emirate
     ? (isEn ? `Explore the ${emirate.nameEn} Directory` : `استكشف دليل ${emirate.nameAr}`)

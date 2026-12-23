@@ -25,7 +25,7 @@ const ArklineProjectsAndChannels = dynamic(
   () => import("../components/provider/ArklineProjectsAndChannels"),
   { ssr: false }
 );
-const FloatingWhatsAppSupport = dynamic(() => import('../components/FloatingWhatsAppSupport'), { ssr: false });
+const WeyakChat = dynamic(() => import('../components/WeyakChat'), { ssr: false });
 
 export default function MyApp({ Component, pageProps }) {
   const router = useRouter();
@@ -91,7 +91,7 @@ export default function MyApp({ Component, pageProps }) {
       <div className={isAppExperience(currentPath) ? `br-app${/^\/(?:en\/)?uae\/?$/.test(currentPath) ? ' br-directory-home' : ''}` : undefined}>{navigating && isAppExperience(currentPath) && <div className="br-route-progress" role="progressbar" aria-label={isEnglishPage ? "Opening page" : "فتح الصفحة"} />}<Component {...pageProps} /></div>
       {!isPreviewSurface && <>
       <BusinessLandingMeta path={metadataPath} />
-      {!isCompanyLanding && !isKawkabDistrictLanding && <FloatingWhatsAppSupport locale={isEnglishPage ? 'en' : 'ar'} />}
+      <WeyakChat />
       {isProviderProfile && !isRehabPresence ? (
         <>
           <Head>
@@ -108,7 +108,7 @@ export default function MyApp({ Component, pageProps }) {
       ) : null}
       <PrivacyConsentCenter locale={isEnglishPage ? "en" : "ar"} contactSurface={isRehabPresence ? (currentPath.includes("al-naeem-cleaning-services") ? "naeem" : "rehab") : null} />
       {process.env.NEXT_PUBLIC_ISOLATED_REVIEW !== "true" && <ConsentAwareGoogleTag />}
-      {!isCompanyLanding && !isKawkabDistrictLanding && <PwaInstallPrompt locale={isEnglishPage ? "en" : "ar"} />}
+      {!/^\/(?:en\/)?weyaak\/?$/.test(currentPath) && !isCompanyLanding && !isKawkabDistrictLanding && <PwaInstallPrompt locale={isEnglishPage ? "en" : "ar"} />}
       <PwaLifecycleManager locale={isEnglishPage ? "en" : "ar"} />
       </>}
     </ClientSafetyBoundary>

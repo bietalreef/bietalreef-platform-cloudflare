@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+
+import { useEffect, useState } from 'react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import SEOHead from '../SEOHead';
@@ -8,7 +9,7 @@ const SITE_URL = 'https://bietalreef.ae';
 const seo = {
   ar: {
     title: 'بيت الريف | دليل الشركات والخدمات والمقاولات في الإمارات',
-    description: 'اكتشف الشركات والمهنيين وخدمات المقاولات والبناء والصيانة والتصميم ومواد البناء في الإمارات عبر منصة بيت الريف. استعرض الأعمال والعروض والمنتجات واطلب عرض سعر.',
+    description: 'اكتشف الشركات والمهنيين وخدمات المقاولات والبناء والصيانة والتصميم ومواد البناء في الإمارات عبر منصة بيت الريف. استعرض الأعمال والعروض والمنتجات واستكشف خيارات مشروعك مع وياك.',
     keywords: 'بيت الريف, دليل الشركات, دليل المقاولات, خدمات الإمارات, مقاولات, مواد بناء, تصميم داخلي, صيانة, وياك',
     ogImage: `${SITE_URL}/images/seo/home/biet-al-reef-directory-og.webp`,
   },
@@ -23,16 +24,62 @@ export default function HomePage({ locale = 'ar' }) {
   const language = locale === 'en' ? 'en' : 'ar';
   const isEnglish = language === 'en';
   const content = { seo: seo[language] };
-  const offer = useRef(null);
+  const [offerVisible, setOfferVisible] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   useEffect(() => {
-    const dialog = offer.current;
-    if (!dialog || !dialog.showModal) return;
-    try {
-      if (sessionStorage.getItem('home-workspace-offer')) return;
-      dialog.showModal();
-      sessionStorage.setItem('home-workspace-offer', 'seen');
-    } catch { /* The home page remains usable when storage is unavailable. */ }
-  }, []);
+    if (dismissed) return;
+    const key = 'home-workspace-offer';
+    try { if (sessionStorage.getItem(key)) return; } catch { return; }
+    let shown = false;
+    let timer;
+    const blocked = () => document.hidden || document.querySelector(
+      '[data-weyaak-suggestion], dialog[open], [role="dialog"], section[aria-label="وياك"], section[aria-label="Weyaak"], input:focus, textarea:focus, select:focus, [contenteditable="true"]:focus'
+    );
+    const schedule = () => {
+      clearTimeout(timer);
+      timer = null;
+      if (shown) {
+        if (blocked()) setDismissed(true);
+        return;
+      }
+      if (blocked()) return;
+      timer = setTimeout(() => {
+        if (blocked()) return;
+        try {
+          if (sessionStorage.getItem(key)) return;
+          sessionStorage.setItem(key, 'seen');
+        } catch { return; }
+        shown = true;
+        setOfferVisible(true);
+      }, 6500);
+    };
+    const observer = new MutationObserver(() => {
+      if (shown || blocked()) schedule();
+      else if (!timer) schedule();
+    });
+    const onChange = () => schedule();
+    observer.observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:['open','role'] });
+    document.addEventListener('visibilitychange', onChange);
+    document.addEventListener('focusin', onChange);
+    document.addEventListener('focusout', onChange);
+    schedule();
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onChange);
+      document.removeEventListener('focusin', onChange);
+      document.removeEventListener('focusout', onChange);
+    };
+  }, [dismissed]);
+  useEffect(() => {
+    if (!offerVisible || dismissed) return;
+    const dismiss = e => { if (e.key === 'Escape') setDismissed(true); };
+    const timeout = setTimeout(() => {
+      if (!document.querySelector('#workspace-offer:focus-within, #workspace-offer:hover')) setDismissed(true);
+    }, 14000);
+    window.addEventListener('keydown', dismiss);
+    return () => { clearTimeout(timeout); window.removeEventListener('keydown', dismiss); };
+  }, [offerVisible, dismissed]);
   const description = content.seo.description;
   const structuredData = [
     { '@context': 'https://schema.org', '@type': 'Organization', name: isEnglish ? 'Biet Al Reef' : 'بيت الريف', alternateName: isEnglish ? 'بيت الريف' : 'Biet Al Reef', url: SITE_URL, logo: `${SITE_URL}/logo.png`, description, areaServed: { '@type': 'Country', name: 'United Arab Emirates' } },
@@ -44,14 +91,19 @@ export default function HomePage({ locale = 'ar' }) {
     <div dir={isEnglish ? 'ltr' : 'rtl'} lang={isEnglish ? 'en' : 'ar'} className="app-viewport-lock bg-[#FCFBF7] text-gray-900 font-sans">
       <Navbar locale={language} />
       <main>
-        <dialog ref={offer} aria-labelledby="workspace-offer-title" className="m-auto w-[min(90vw,400px)] rounded-3xl border border-slate-200 bg-white p-6 text-start shadow-xl backdrop:bg-slate-900/35">
-          <form method="dialog" className="flex justify-end"><button aria-label={isEnglish ? 'Close offer' : 'إغلاق العرض'} className="h-10 w-10 rounded-full bg-slate-100 text-xl">×</button></form>
-          <h2 id="workspace-offer-title" className="my-3 text-xl font-bold">{isEnglish ? 'Save 10% on your first year of Google Workspace' : 'خصم 10% على السنة الأولى من Google Workspace'}</h2>
-          <p className="mb-5 text-sm leading-7">{isEnglish ? 'For eligible new subscriptions with an individual promotion code. Google Cloud is excluded.' : 'للاشتراكات الجديدة المؤهلة برمز ترويجي فردي. لا يشمل الخصم Google Cloud.'}</p>
-          <a href={isEnglish ? '/en/google-workspace-biet-alreef' : '/google-workspace-biet-alreef'} className="inline-block rounded-xl bg-sky-700 px-5 py-3 font-bold text-white">{isEnglish ? 'Offer details' : 'تفاصيل العرض'}</a>
-        </dialog>
+        {offerVisible && !dismissed && <aside id="workspace-offer" aria-labelledby="workspace-offer-title"
+          className="fixed left-3 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 w-[min(24rem,calc(100vw_-_6rem))] max-h-[45dvh] overflow-y-auto rounded-2xl border border-sky-200 bg-white p-4 text-start shadow-lg motion-safe:animate-[workspaceUp_300ms_ease-out]">
+          <style>{'@keyframes workspaceUp{from{opacity:0;transform:translateY(1rem)}to{opacity:1;transform:translateY(0)}}'}</style>
+          <div className="flex items-start justify-between gap-2">
+            <h2 id="workspace-offer-title" className="text-base font-bold leading-6 text-sky-900">{isEnglish ? 'Google Workspace for your business' : 'Google Workspace لنشاطك التجاري'}</h2>
+            <button type="button" onClick={() => setDismissed(true)} aria-label={isEnglish ? 'Close offer' : 'إغلاق العرض'} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sky-50 text-xl">×</button>
+          </div>
+          <p className="my-1 text-sm leading-6 text-slate-700">{isEnglish ? 'Explore eligibility and the current terms before subscribing.' : 'راجع الأهلية والشروط الحالية قبل الاشتراك.'}</p>
+          <a href={isEnglish ? '/en/google-workspace-biet-alreef' : '/google-workspace-biet-alreef'} className="inline-flex min-h-11 items-center font-bold text-sky-800 underline underline-offset-4">{isEnglish ? 'Check eligibility and offer details' : 'شوف الشروط وتفاصيل العرض'}</a>
+        </aside>}
         <ProjectDiscovery locale={language} />
       </main>
+
       <Footer locale={language} showRequestCTA={false} />
     </div>
   </>;

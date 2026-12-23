@@ -1,6 +1,6 @@
-import { useRef } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { UAE_MAIN_SECTORS } from '../../data/directoryDiscovery';
 import { UAE_SECTOR_ASSETS } from '../../data/uaeDirectoryVisuals';
 import visualData from '../../data/sectorGuideVisuals.json';
@@ -26,34 +26,31 @@ function sectorImages(sector) {
   return [overview, ...(visualData[sector.slug]?.items || []).slice(0, 3)];
 }
 
-function SectorCard({ sector, locale }) {
+function SectorCard({ sector, locale, order }) {
   const en = locale === 'en';
-  const strip = useRef(null);
+  const [active,setActive]=useState(0);
   const Arrow = en ? ArrowRight : ArrowLeft;
   const images = sectorImages(sector);
   const path = `${en ? '/en/categories' : '/services'}/${sector.slug}`;
   const companyPath = `${en ? '/en' : ''}/providers/specialty/${sector.slug}`;
-  const move = direction => {
-    const node = strip.current;
-    if (!node) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    node.scrollBy({ left: (en ? direction : -direction) * node.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
-  };
+  useEffect(()=>{
+    const media=matchMedia('(prefers-reduced-motion: reduce)');
+    if(images.length<2)return;
+    const timer=setInterval(()=>{if(!document.hidden&&!media.matches)setActive(v=>(v+1)%images.length)},5600+order*413);
+    return ()=>clearInterval(timer);
+  },[images.length,order]);
   return <article className={styles.sectorCard}>
     <div className={styles.sectorMedia}>
-      <div ref={strip} className={styles.sectorSlides} tabIndex={0} aria-label={en ? `Images: ${sector.name.en}` : `صور: ${sector.name.ar}`}>
-        {images.map((image, index) => <figure className={styles.sectorSlide} key={image.desktop}>
+      <div className={styles.sectorSlides} aria-label={en ? `Images: ${sector.name.en}` : `صور: ${sector.name.ar}`}>
+        {images.map((image, index) => <figure aria-hidden={active!==index} className={styles.sectorSlide} key={image.desktop}>
           <picture>
             <source media="(max-width: 700px)" srcSet={image.mobile || image.desktop}/>
             <img src={image.mobile || image.desktop} alt={image.alt[locale]} width="600" height="450" loading="lazy" decoding="async"/>
           </picture>
-          <figcaption>{image.title[locale]}</figcaption>
+
         </figure>)}
       </div>
-      <div className={styles.slideControls}>
-        <button type="button" onClick={() => move(-1)} aria-label={en ? `Previous image: ${sector.name.en}` : `الصورة السابقة: ${sector.name.ar}`}><ChevronRight aria-hidden="true" className={en ? styles.flip : ''}/></button>
-        <button type="button" onClick={() => move(1)} aria-label={en ? `Next image: ${sector.name.en}` : `الصورة التالية: ${sector.name.ar}`}><ChevronLeft aria-hidden="true" className={en ? styles.flip : ''}/></button>
-      </div>
+
     </div>
     <div className={styles.sectorBody}>
       <h3>{sector.name[locale]}</h3>
@@ -78,6 +75,6 @@ export default function HomeSectorShowcase({ locale = 'ar' }) {
       </div>
       <Link href={`${en ? '/en' : ''}/uae`} className={styles.textLink}>{en ? 'UAE directory' : 'دليل الإمارات'}<Arrow aria-hidden="true"/></Link>
     </div>
-    <div className={styles.sectorGrid}>{UAE_MAIN_SECTORS.map(sector => <SectorCard key={sector.slug} sector={sector} locale={locale}/>)}</div>
+    <div className={styles.sectorGrid}>{UAE_MAIN_SECTORS.map((sector,order) => <SectorCard order={order} key={sector.slug} sector={sector} locale={locale}/>)}</div>
   </section>;
 }

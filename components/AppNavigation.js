@@ -44,7 +44,7 @@ export default function AppNavigation({ locale = 'ar' }) {
     <nav className="br-app-rail" aria-label={en ? 'Quick navigation' : 'التنقل السريع'} dir="rtl">
       <span className="br-rail-caption">{en ? 'EXPLORE' : 'اكتشف'}</span>
       {links.map(([Icon, href, label]) => <Link key={href} href={href} className="br-rail-link" aria-current={(href === prefix || href === '/' ? path === href : !href.startsWith('http') && (path === href || path.startsWith(href + '/'))) ? 'page' : undefined}><Icon aria-hidden="true"/><span dir={en ? 'ltr' : 'rtl'}>{label}</span></Link>)}
-      <Link className="br-rail-quote" href={`${prefix}/request-quote`}><span>+</span><span>{en ? 'Get quote' : 'اطلب سعرًا'}</span></Link>
+      <Link className="br-rail-quote" href={`${prefix}/weyaak`}><span>+</span><span>{en ? 'Ask Weyaak' : 'استفسر مع وياك'}</span></Link>
     </nav>
     <div className="br-app-tools" dir="rtl">
       <button type="button" className="br-tool-icon" onClick={back} aria-label={en ? 'Back' : 'رجوع'}><Back aria-hidden="true"/></button>

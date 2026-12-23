@@ -102,9 +102,7 @@ for (const file of actionSourceFiles) {
   if (/href\s*=\s*["']\/(?:en\/)?providers\/register(?:["'?#}]|$)/.test(source)) {
     errors.push(`Stale provider-registration action remains in ${path.relative(root, file)}; use the Google Play destination.`);
   }
-  if (/href\s*=\s*["']\/(?:en\/)?weyaak(?:["'?#}]|$)/.test(source)) {
-    errors.push(`Stale Weyaak action remains in ${path.relative(root, file)}; use the Google Play destination.`);
-  }
+  // /weyaak and /en/weyaak are the approved public chat entry points.
 }
 
 const manifestPath = path.join(root, 'public', 'manifest.webmanifest');

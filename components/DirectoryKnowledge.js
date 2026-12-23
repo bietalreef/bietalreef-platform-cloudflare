@@ -112,7 +112,7 @@ const topics = [
         'قد يسبق المنافسة إبداء اهتمام EOI للتأهيل، ثم دعوة للعطاء ITT بشروط ومواعيد محددة. جهّز رسومات موحدة وجدول كميات BOQ، وافحص الاستثناءات والعرض الفني قبل المقارنة المالية.',
         'للفرص الحكومية راجع بوابة الجهة المشترية ومتطلبات تسجيل الموردين. المناقصات الخاصة في بيت الريف تختلف عن المنافسات الحكومية، وقرار الترسية لصاحب الصلاحية.'
       ],
-      action: 'جهّز طلب عرض سعر', href: '/request-quote',
+      action: 'جهّز طلب عرض سعر', href: '/weyaak',
       sourceLabel: 'وزارة المالية: منصة المشتريات الرقمية', source: 'https://mof.gov.ae/en/public-finance/government-procurement/digital-procurement-platform/'
     },
     en: {
@@ -122,7 +122,7 @@ const topics = [
         'An expression of interest may precede qualification; an invitation to tender sets the documents, conditions and deadlines. Share consistent drawings and a bill of quantities, then check technical proposals and exclusions before comparing prices.',
         'For government opportunities, consult the buyer’s procurement portal and supplier requirements. Private Biet Al Reef enquiries are separate from government tenders, and the authorised owner makes the award decision.'
       ],
-      action: 'Prepare a quotation request', href: '/en/request-quote',
+      action: 'Prepare a quotation request', href: '/en/weyaak',
       sourceLabel: 'Ministry of Finance: Digital Procurement Platform', source: 'https://mof.gov.ae/en/public-finance/government-procurement/digital-procurement-platform/'
     }
   },

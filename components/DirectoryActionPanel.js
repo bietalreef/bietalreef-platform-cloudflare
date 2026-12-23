@@ -66,7 +66,7 @@ export function DirectoryTrustAndBusiness({ locale }) {
   return <section className={styles.guide} aria-label={en ? 'Choosing a business and joining' : 'اختيار الشركة والانضمام'}>
     <div className={styles.trust}><div className={styles.heading}><ShieldCheck aria-hidden="true"/><div><h2>{en ? 'Choose with confidence' : 'خطوات تساعدك على الاختيار بثقة'}</h2><p>{en ? 'A few checks make it easier to compare offers.' : 'مراجعة بسيطة تساعدك في مقارنة العروض قبل الاتفاق.'}</p></div></div>
       <div className={styles.steps}>{steps.map(([title, body], index) => <article key={title}><span>{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{body}</p></article>)}</div>
-      <Link className={styles.link} href={`${prefix}/request-quote`}>{en ? 'Prepare a quotation request' : 'جهّز طلب عرض سعر'} <ArrowUpLeft aria-hidden="true" /></Link>
+      <Link className={styles.link} href={`${prefix}/weyaak`}>{en ? 'Prepare a quotation request' : 'جهّز طلب عرض سعر'} <ArrowUpLeft aria-hidden="true" /></Link>
     </div>
     <div className={styles.business}><div className={styles.heading}><Store aria-hidden="true"/><div><h2>{en ? 'Own a business or supply materials?' : 'صاحب شركة أو محل أو مورد؟'}</h2><p>{en ? 'Present your activity, specialties and the areas you serve on Biet Al Reef.' : 'عرّف العملاء بنشاطك وتخصصاتك ومناطق الخدمة عبر بيت الريف.'}</p></div></div><Link className={styles.link} href={`${prefix}/join-provider`}>{en ? 'Explore joining' : 'تعرّف على الانضمام'} <ArrowUpLeft aria-hidden="true" /></Link></div>
   </section>;

@@ -35,8 +35,8 @@ export default function AlAinHubPage({model}){
  const hourly=sector?.slug==='hourly-cleaning';
  const visible=UAE_MAIN_SECTORS.filter(c=>matchesDirectorySector(c,query,type));
  const selected=providers.filter(p=>(!district||p.coverage.some(c=>c.approved&&c.city==='al-ain'&&c.areas.includes(district))));
- const quote=`${prefix}/request-quote?${new URLSearchParams({city:'al-ain',...(chosen?{category:chosen}:{}),...(district?{area:district}:{}),...(hourly?{hours}: {})})}`;
- const constructionQuote=`${prefix}/request-quote?${new URLSearchParams({city:'al-ain',category:'general-contracting',...(district?{area:district}:{})})}`;
+ const quote=`${prefix}/weyaak?${new URLSearchParams({city:'al-ain',...(chosen?{category:chosen}:{}),...(district?{area:district}:{}),...(hourly?{hours}: {})})}`;
+ const constructionQuote=`${prefix}/weyaak?${new URLSearchParams({city:'al-ain',category:'general-contracting',...(district?{area:district}:{})})}`;
  const hub=localPath({locale});
  const sectorKey={'aluminium-wood-glass':'aluminium-glass','factories-suppliers':'equipment-rental'}[sector?.slug]||sector?.slug;
  const localIntro=AL_AIN_SECTOR_INTRODUCTIONS[sectorKey]?.[locale]||[];

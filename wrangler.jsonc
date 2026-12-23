@@ -9,6 +9,13 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "ratelimits": [
+    {
+      "name": "WEYAAK_MCP_RATE_LIMITER",
+      "namespace_id": "20261212",
+      "simple": { "limit": 60, "period": 60 }
+    }
+  ],
   "observability": {
     "enabled": true
   }

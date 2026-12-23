@@ -19,6 +19,7 @@
     "deploy:cloudflare": "opennextjs-cloudflare deploy"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@radix-ui/react-slot": "^1.3.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -29,7 +30,8 @@
     "openai": "^4.28.0",
     "react": "18.2.0",
     "react-dom": "18.2.0",
-    "tailwind-merge": "^3.6.0"
+    "tailwind-merge": "^3.6.0",
+    "zod": "3.25.76"
   },
   "devDependencies": {
     "@types/node": "24.10.1",

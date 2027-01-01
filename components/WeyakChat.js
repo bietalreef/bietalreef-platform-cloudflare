@@ -5,6 +5,17 @@ import { useRouter } from 'next/router';
 import { MapPin, Building2, Wrench, ImagePlus, Mic, Square, Send, X, } from 'lucide-react';
 import { sanitizePageContext } from '../lib/publicWeyaakContext';
 
+// Exact workspace listing for Weyaak General 1.0.1 (MCP-enabled).
+// This is a navigation link only; the site's chat and the app's access policy remain unchanged.
+const WEYAAK_GENERAL_MCP_URL = 'https://chatgpt.com/plugins/plugin_asdk_app_6b2b470b0a7c819181c131f6856eb63d?account_id=db9e7127-5a6b-4a13-a8f1-ddc172dd3bb0';
+const mcpLinkCopy = {
+  ar: ['افتح وياك العام في ChatGPT', 'متاح لحسابات Wayaak المصرّح لها فقط.'],
+  en: ['Open Weyaak General in ChatGPT', 'Available only to authorised Wayaak workspace accounts.'],
+  hi: ['ChatGPT में Weyaak General खोलें', 'केवल अधिकृत Wayaak कार्यक्षेत्र खातों के लिए।'],
+  ur: ['ChatGPT میں ویاک العام کھولیں', 'صرف مجاز Wayaak ورک اسپیس اکاؤنٹس کے لیے۔'],
+  bn: ['ChatGPT-তে Weyaak General খুলুন', 'শুধু অনুমোদিত Wayaak ওয়ার্কস্পেস অ্যাকাউন্টের জন্য।'],
+};
+
 const copy = {
   hi: {
   "title": "Weyaak",
@@ -376,6 +387,10 @@ export default function WeyakChat() {
     </header>
     <div className="flex-1 space-y-3 overflow-auto p-4 text-sm leading-7" aria-live="polite">
       <p className="wy-greet">{t.greeting}</p>
+      {full && !messages.length && <aside className="rounded-xl border border-sky-200 bg-white p-3" data-weyaak-general-mcp-link>
+        <a href={WEYAAK_GENERAL_MCP_URL} target="_blank" rel="noopener noreferrer" className="block font-bold text-[#16476a] underline">{mcpLinkCopy[locale][0]}</a>
+        <p className="mt-1 text-xs text-slate-600">{mcpLinkCopy[locale][1]}</p>
+      </aside>}
       {!messages.length && <nav className="wy-tiles" aria-label={t.explore ?? (locale==='ar'?'استكشاف':'Explore')}>
         {quick.map(([url,Icon,ar,en],index)=><Link key={url} href={prefix+url} onClick={()=>setOpen(false)}><Icon aria-hidden="true"/><span>{t.tiles?.[index] ?? (locale==='ar'?ar:en)}</span></Link>)}
       </nav>}

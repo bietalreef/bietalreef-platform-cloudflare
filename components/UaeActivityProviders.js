@@ -7,7 +7,7 @@ import { directoryProviders } from '../data/providers';
 import { buildProviderWhatsappUrl } from '../lib/providerWhatsapp';
 import RehabDirectoryCard from './provider/RehabDirectoryCard';
 import AlNaeemLocalDiscovery from './provider/AlNaeemLocalDiscovery';
-import { AL_NAEEM_EDITORIAL_DATA } from '../lib/alNaeemPresence';
+import { AL_NAEEM_EDITORIAL_DATA, AL_NAEEM_PUBLICATION_ENABLED } from '../lib/alNaeemPresence';
 import { alNaeemCoverageFor } from '../lib/alNaeemLocalSeo';
 
 const emirateCities = {
@@ -86,7 +86,7 @@ export default function UaeActivityProviders({ emirate, area = null, service, lo
     && AL_NAEEM_EDITORIAL_DATA.coverageAreas.some(location => location.slug === naeemCoverageSlug)
     && (emirate.slug !== 'abu-dhabi' || area?.slug === 'al-ain');
   // Removed from these directory listings at the owner's request; retain its profile.
-  const providers = directoryProviders.filter((provider) => !(showRehab && ['alrehab-home-clean','alrehab-cleaning-sanitizing'].includes(provider.slug)) && !(showNaeem && provider.slug === 'al-naeem-cleaning-services') && provider.providerId !== 'BR-PROV-ALR-001' && coversLocation(provider, emirate.slug, area?.slug) && matchesSector(provider, service.slug));
+  const providers = directoryProviders.filter((provider) => !(showRehab && ['alrehab-home-clean','alrehab-cleaning-sanitizing'].includes(provider.slug)) && !((showNaeem || !AL_NAEEM_PUBLICATION_ENABLED) && provider.slug === 'al-naeem-cleaning-services') && provider.providerId !== 'BR-PROV-ALR-001' && coversLocation(provider, emirate.slug, area?.slug) && matchesSector(provider, service.slug));
   const locationName = area ? (isEn ? area.nameEn : area.nameAr) : (isEn ? emirate.nameEn : emirate.nameAr);
   return (
     <section dir={isEn ? 'ltr' : 'rtl'} className="mx-auto max-w-6xl px-4 py-12 md:py-16">

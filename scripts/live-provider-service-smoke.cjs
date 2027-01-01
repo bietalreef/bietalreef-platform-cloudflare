@@ -6,7 +6,6 @@ const urls = [
   ['https://bietalreef.ae/providers/alrehab-home-clean/services/post-construction-cleaning', 'تنظيف بعد المقاولات'],
   ['https://bietalreef.ae/providers/alrehab-home-clean/services/pre-move-in-cleaning', 'تنظيف قبل السكن'],
   ['https://bietalreef.ae/providers/alrehab-home-clean/services/sofa-cleaning', 'الرحاب'],
-  ['https://bietalreef.ae/providers/al-naeem-cleaning-services/services/home-villa-cleaning', 'النعيم'],
 ];
 
 for (const [url, token] of urls) {
@@ -19,3 +18,5 @@ for (const [url, token] of urls) {
     assert.ok(html.includes('<h1'), 'must include an SSR h1');
   });
 }
+
+test('Paused Al Naeem service is unavailable',async()=>{const r=await fetch('https://bietalreef.ae/providers/al-naeem-cleaning-services/services/home-villa-cleaning');assert.equal(r.status,404);});

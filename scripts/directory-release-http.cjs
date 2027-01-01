@@ -4,7 +4,8 @@ async function main(){
  for(const prefix of ['', '/en']){
   const r=await fetch(origin+prefix+'/providers');assert.equal(r.status,200);const html=await r.text();
   const cards=[...html.matchAll(/data-directory-company="([^"]+)"/g)].map(m=>m[1]);
-  assert.equal(cards.length,new Set(cards).size);for(const slug of ['alrehab-home-clean','al-naeem-cleaning-services','adwaa-makkah-cleaning'])assert.equal(cards.filter(x=>x==='/providers/'+slug).length,1,slug);
+  assert.equal(cards.length,new Set(cards).size);for(const slug of ['alrehab-home-clean','adwaa-makkah-cleaning'])assert.equal(cards.filter(x=>x==='/providers/'+slug).length,1,slug);
+  assert.ok(!cards.includes('/providers/al-naeem-cleaning-services'),'paused Naeem absent');
   assert.equal((html.match(/<h1[ >]/g)||[]).length,1);assert.ok(html.includes('https://bietalreef.ae'+prefix+'/providers'));console.log('Unique company cards and primary heading:',prefix||'ar',cards.length);
   for(const [old,target] of Object.entries({'cleaning-uae':'cleaning-services','maintenance-uae':'general-maintenance','furniture-uae':'furniture-decor','electrical-contractors-uae':'electrical','equipment-rental-uae':'equipment-rental','villa-renovation-uae':'finishing-works','providers/provider-2000029':'../providers/alrehab-home-clean'})){
    const expected=target.startsWith('..')?prefix+'/providers/alrehab-home-clean':prefix+'/categories/'+target;

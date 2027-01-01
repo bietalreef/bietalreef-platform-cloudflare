@@ -2,8 +2,9 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 const source=read('lib/alNaeemPresence.js');
+const archive=read('archive/al-naeem-campaign.md');
 for(const slug of ['fujairah','kalba','khorfakkan','ras-al-khaimah','dubai','sharjah','umm-al-quwain','al-ain']) {
-  assert.ok(source.includes("slug:'"+slug+"'"),'missing approved coverage '+slug);
+  assert.ok(archive.includes("slug:'"+slug+"'"),'missing archived coverage '+slug);
 }
 assert.ok(source.includes("route.kind==='service-areas'?(data.coverageAreas||data.areas):null"),'area route must validate entire published coverage');
 assert.ok(source.includes("data.coverageAreas||data.areas).some(x=>x.slug===route.areaSlug)"),'nested service route must respect approved coverage');

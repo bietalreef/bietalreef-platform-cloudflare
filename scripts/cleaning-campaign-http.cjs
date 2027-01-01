@@ -1,7 +1,7 @@
 // Check the HTML response before any browser JavaScript executes.
 const assert = require('node:assert/strict');
 const origin = process.env.CLEANING_TEST_ORIGIN || 'http://localhost:3099';
-const companies = ['alrehab-home-clean', 'al-naeem-cleaning-services'];
+const companies = ['alrehab-home-clean'];
 const read = (html, pattern) => html.match(pattern)?.[1] || '';
 const decode = value => value.replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot;/g, '"');
 
@@ -69,7 +69,13 @@ async function main() {
   assert.ok(!sitemap.includes('https://bietalreef.ae/providers/alrehab-home-clean/offers<'), 'empty collection excluded');
   const local = await (await fetch(origin + '/uae/abu-dhabi/al-ain/cleaning-services/sofa-cleaning')).text();
   assert.ok(local.includes('/providers/alrehab-home-clean/services/sofa-cleaning'), 'local intent links directly to Rehab service');
-  assert.ok(local.includes('/providers/al-naeem-cleaning-services/services/steam-carpet-sofa-cleaning'), 'local intent links directly to Al Nuaim service');
+  assert.ok(!local.includes('/providers/al-naeem-cleaning-services'), 'paused Naeem excluded from local intent links');
+  assert.ok(!sitemap.includes('al-naeem-cleaning-services'), 'paused Naeem absent from sitemap');
+  for (const prefix of ['', '/en']) {
+    for (const suffix of ['', '/services', '/services/home-villa-cleaning']) {
+      assert.equal((await fetch(origin + prefix + '/providers/al-naeem-cleaning-services' + suffix)).status, 404, 'paused Naeem route');
+    }
+  }
   console.log(`PASS: ${count} bilingual company responses, unique metadata, server HTML, contact context, structured data, ${images.size} media files, sitemap and local service links.`);
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

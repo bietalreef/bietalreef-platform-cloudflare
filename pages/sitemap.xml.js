@@ -117,6 +117,9 @@ export async function getServerSideProps({ res }) {
     );
   };
 
+  // The reviewed bilingual city hub stays discoverable even when no campaign or provider is published.
+  addPair('/uae/abu-dhabi/al-ain', '/en/uae/abu-dhabi/al-ain', undefined);
+
   // Reuse the page models and reviewed district content, independent of
   // provider publication. Cleaning keeps its existing single owner above.
   // The district maintenance template additionally requires live taxonomy.
